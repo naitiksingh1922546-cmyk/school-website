@@ -2,31 +2,46 @@ require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
+const { GoogleGenAI } = require("@google/genai");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(cors({ origin: "*" }));
+app.use(cors());
 app.use(express.json());
 
-app.get("/", (req, res) => {
-    res.send("NEXORA AI Backend is Running!");
+const ai = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY
 });
 
-app.post("/api/chat", (req, res) => {
+app.get("/", (req, res) => {
+  res.send("NEXORA AI Backend is Running!");
+});
+
+app.post("/api/chat", async (req, res) => {
+  try {
     const { message } = req.body;
 
-    if (!message) {
-        return res.status(400).json({
-            error: "Message is required"
-        });
+    if (!message || !message.trim()) {
+      return res.status(400).json({ error: "Message is required" });
     }
 
-    res.json({
-        reply: `NEXORA AI received your message: ${message}`
+    const response = await ai.models.generateContent({
+      model: "gemini-2.5-flash",
+      contents: message
     });
+
+    res.json({
+      reply: response.text || "No response received."
+    });
+  } catch (error) {
+    console.error("AI Error:", error.message);
+    res.status(500).json({
+      error: "AI response failed. Please try again."
+    });
+  }
 });
 
 app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
+  console.log(`NEXORA AI running on port ${PORT}`);
 });
