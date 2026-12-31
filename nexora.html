@@ -13,256 +13,328 @@
     box-sizing: border-box;
 }
 
+:root {
+    --bg: #08090f;
+    --glass: rgba(255,255,255,0.055);
+    --border: rgba(255,255,255,0.12);
+    --text: #f5f5ff;
+    --muted: #9294a8;
+    --accent: #8b7cff;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background: #080b18;
-    color: white;
+    font-family: Inter, Arial, sans-serif;
+    background:
+        radial-gradient(ellipse at top left, #25204d 0%, transparent 40%),
+        radial-gradient(ellipse at bottom right, #192b45 0%, transparent 35%),
+        var(--bg);
+    color: var(--text);
     min-height: 100vh;
 }
 
-.background {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background:
-        radial-gradient(circle at 20% 20%, #6655ff66, transparent 35%),
-        radial-gradient(circle at 80% 40%, #00cfff44, transparent 35%),
-        radial-gradient(circle at 50% 90%, #a855f755, transparent 40%),
-        #080b18;
+button, input {
+    font: inherit;
 }
 
-nav {
-    position: fixed;
-    top: 15px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 94%;
-    max-width: 1200px;
-    padding: 16px 25px;
-    border: 1px solid #ffffff25;
-    border-radius: 50px;
-    background: #ffffff12;
-    backdrop-filter: blur(30px);
+button {
+    cursor: pointer;
+    border: none;
+}
+
+.app {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 10;
+    min-height: 100vh;
+    padding: 16px;
+    gap: 16px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(25px);
+    border-radius: 24px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
 }
 
 .logo {
     font-size: 23px;
-    font-weight: bold;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
 }
 
 .logo span {
-    color: #8be9ff;
+    color: var(--accent);
 }
 
-nav a {
+.new-chat {
+    width: 100%;
+    padding: 14px;
+    border-radius: 15px;
     color: white;
-    text-decoration: none;
-    font-size: 13px;
+    background: linear-gradient(135deg, #7666ff, #a18aff);
+    font-weight: 600;
+    margin-bottom: 24px;
+    transition: 0.2s;
 }
 
-.hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 110px 15px 30px;
-    text-align: center;
+.new-chat:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 25px #7666ff55;
 }
 
-.tag {
-    padding: 10px 18px;
-    border: 1px solid #ffffff25;
-    border-radius: 50px;
-    background: #ffffff12;
-    color: #b9caff;
-    margin-bottom: 20px;
+.history-title {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
 }
 
-h1 {
-    font-size: clamp(40px, 8vw, 75px);
-    letter-spacing: -3px;
-}
-
-.gradient {
-    background: linear-gradient(90deg, #aaa1ff, #75e4ff, #e6b5ff);
-    -webkit-background-clip: text;
-    color: transparent;
-}
-
-.hero > p {
-    max-width: 600px;
-    color: #c0c5d5;
-    line-height: 1.8;
-    margin-top: 15px;
-}
-
-.chat-container {
-    width: 100%;
-    max-width: 1100px;
-    margin-top: 35px;
-    padding: 20px;
-    border: 1px solid #ffffff25;
-    border-radius: 25px;
-    background: #ffffff10;
-    backdrop-filter: blur(30px);
-    box-shadow: 0 20px 80px #00000030;
-}
-
-.chat-header {
-    text-align: left;
-    margin-bottom: 20px;
-}
-
-.chat-header h2 {
-    font-size: 20px;
-}
-
-.chat-header p {
-    color: #aeb7ca;
-    margin-top: 8px;
-    font-size: 13px;
-}
-
-.chat-layout {
-    display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
-    gap: 15px;
-    text-align: left;
-}
-
-.history-sidebar {
-    background: #ffffff08;
-    border: 1px solid #ffffff20;
-    border-radius: 18px;
-    padding: 12px;
-    min-width: 0;
-}
-
-.new-chat-btn {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 15px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #aaa1ff, #75e4ff);
-    color: #080b18;
-    font-weight: bold;
-    border: none;
-    cursor: pointer;
-}
-
-.history-sidebar h3 {
-    font-size: 14px;
-    margin: 8px 5px 12px;
-    color: #b9caff;
-}
-
-#historyList {
+.history-list {
     display: flex;
     flex-direction: column;
     gap: 7px;
+    overflow-y: auto;
 }
 
 .history-item {
     width: 100%;
-    padding: 11px;
-    text-align: left;
-    background: #ffffff10;
-    color: white;
-    border: 1px solid transparent;
+    padding: 12px;
     border-radius: 12px;
-    cursor: pointer;
+    text-align: left;
+    color: #d9d9e8;
+    background: transparent;
     overflow: hidden;
-    text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: 13px;
+    text-overflow: ellipsis;
+    transition: 0.2s;
 }
 
 .history-item:hover {
-    background: #ffffff20;
+    background: rgba(255,255,255,0.08);
 }
 
 .history-item.active {
-    background: #6655ff55;
-    border-color: #aaa1ff50;
+    background: rgba(139,124,255,0.20);
+    color: white;
 }
 
-.chat-main {
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 20px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* MAIN */
+
+.main {
+    flex: 1;
     min-width: 0;
     display: flex;
     flex-direction: column;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.025);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    overflow: hidden;
 }
 
-#chatMessages {
+.topbar {
+    padding: 22px 28px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar h2 {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.status {
+    font-size: 12px;
+    color: #83e8b0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: #83e8b0;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #83e8b0;
+}
+
+/* CHAT */
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 30px;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 22px;
     min-height: 300px;
-    max-height: 500px;
-    overflow-y: auto;
-    padding: 15px 5px;
-    margin-bottom: 15px;
-    scroll-behavior: smooth;
 }
 
+.welcome {
+    margin: auto;
+    text-align: center;
+    max-width: 550px;
+    padding: 30px 10px;
+}
+
+.welcome-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 22px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #7565ff, #b09bff);
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    box-shadow: 0 0 40px #7666ff40;
+}
+
+.welcome h1 {
+    font-size: clamp(28px, 4vw, 44px);
+    letter-spacing: -1.5px;
+    margin-bottom: 12px;
+}
+
+.welcome h1 span {
+    background: linear-gradient(90deg, #a99aff, #7de1ff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.welcome p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.suggestions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.suggestion {
+    padding: 11px 15px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--glass);
+    color: #ddd;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.suggestion:hover {
+    border-color: var(--accent);
+    background: #7666ff20;
+}
+
+/* MESSAGE BUBBLES */
+
 .message {
-    width: fit-content;
     max-width: 85%;
-    padding: 14px 18px;
-    border-radius: 20px;
-    text-align: left;
-    line-height: 1.8;
-    white-space: pre-wrap;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    line-height: 1.7;
     overflow-wrap: anywhere;
 }
 
-.user-message {
+.message.user {
     align-self: flex-end;
-    background: linear-gradient(135deg, #6655ff, #436dff);
+}
+
+.message.ai {
+    align-self: flex-start;
+}
+
+.message-label {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.message-content {
+    padding: 15px 18px;
+    border-radius: 18px;
+    white-space: pre-wrap;
+}
+
+.user .message-content {
+    background: linear-gradient(135deg, #7061e9, #8b7cff);
     color: white;
     border-bottom-right-radius: 5px;
 }
 
-.ai-message {
-    align-self: flex-start;
-    background: #ffffff12;
-    border: 1px solid #ffffff20;
-    color: #dce3f5;
+.ai .message-content {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    color: #eeeeF8;
     border-bottom-left-radius: 5px;
 }
 
-form {
-    display: flex;
-    gap: 10px;
+/* INPUT */
+
+.input-area {
+    padding: 20px 25px 24px;
+    border-top: 1px solid var(--border);
 }
 
-input {
+.chat-form {
+    display: flex;
+    gap: 12px;
+    padding: 8px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    transition: 0.2s;
+}
+
+.chat-form:focus-within {
+    border-color: #8b7cff80;
+    box-shadow: 0 0 20px #7666ff15;
+}
+
+.prompt-box {
     flex: 1;
     min-width: 0;
-    padding: 16px 20px;
-    border: 1px solid #ffffff25;
-    border-radius: 20px;
-    background: #ffffff12;
-    color: white;
+    padding: 13px;
+    background: transparent;
+    border: none;
     outline: none;
+    color: white;
     font-size: 15px;
 }
 
-input::placeholder {
-    color: #aeb7ca;
+.prompt-box::placeholder {
+    color: #77798d;
 }
 
 .send-button {
     padding: 0 22px;
-    border: none;
-    border-radius: 20px;
-    background: linear-gradient(135deg, #aaa1ff, #75e4ff);
-    color: #080b18;
-    font-weight: bold;
-    cursor: pointer;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #7666ff, #a18aff);
+    color: white;
+    font-weight: 600;
 }
 
 .send-button:disabled {
@@ -270,54 +342,93 @@ input::placeholder {
     cursor: not-allowed;
 }
 
-footer {
+.input-note {
     text-align: center;
-    padding: 25px;
-    color: #8993aa;
-    font-size: 13px;
+    color: #77798d;
+    font-size: 11px;
+    margin-top: 12px;
 }
 
-@media(max-width: 650px) {
-    nav {
-        padding: 14px 18px;
+.typing {
+    color: var(--muted);
+    font-size: 13px;
+    padding: 10px;
+}
+
+/* MOBILE */
+
+@media(max-width: 700px) {
+    .app {
+        flex-direction: column;
+        padding: 8px;
+        gap: 8px;
     }
 
-    .chat-container {
-        padding: 12px;
-    }
-
-    .chat-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .history-sidebar {
+    .sidebar {
         width: 100%;
+        padding: 13px;
+        border-radius: 18px;
     }
 
-    #historyList {
+    .logo {
+        margin-bottom: 12px;
+        font-size: 20px;
+    }
+
+    .new-chat {
+        margin-bottom: 12px;
+        padding: 11px;
+    }
+
+    .history-title {
+        margin-bottom: 8px;
+    }
+
+    .history-list {
         flex-direction: row;
         overflow-x: auto;
     }
 
     .history-item {
         min-width: 130px;
+        width: auto;
     }
 
-    #chatMessages {
-        min-height: 250px;
-        max-height: 450px;
+    .sidebar-footer {
+        display: none;
     }
 
-    form {
-        flex-direction: column;
+    .main {
+        min-height: 70vh;
+        border-radius: 18px;
     }
 
-    .send-button {
-        padding: 15px;
+    .topbar {
+        padding: 16px;
+    }
+
+    .chat-messages {
+        padding: 18px 12px;
+    }
+
+    .input-area {
+        padding: 12px;
     }
 
     .message {
         max-width: 95%;
+    }
+
+    .welcome h1 {
+        font-size: 29px;
+    }
+
+    .suggestion {
+        font-size: 12px;
+    }
+
+    .send-button {
+        padding: 0 16px;
     }
 }
 </style>
@@ -325,132 +436,143 @@ footer {
 
 <body>
 
-<div class="background"></div>
+<div class="app">
 
-<nav>
-    <div class="logo">NEXORA<span> AI</span></div>
-    <a href="#home">✦ Home</a>
-</nav>
+    <aside class="sidebar">
 
-<header class="hero" id="home">
+        <div class="logo">✦ NEXORA <span>AI</span></div>
 
-    <div class="tag">✦ NEXT GENERATION INTELLIGENCE</div>
+        <button class="new-chat" id="newChatButton">
+            + New Chat
+        </button>
 
-    <h1>Meet <span class="gradient">NEXORA.</span></h1>
+        <div class="history-title">Your History</div>
 
-    <p>
-        Your intelligent AI assistant.
-        Ask questions, explore ideas, and discover
-        something extraordinary.
-    </p>
+        <div class="history-list" id="historyList"></div>
 
-    <div class="chat-container">
-
-        <div class="chat-header">
-            <h2>✦ NEXORA AI</h2>
-            <p>Your private browser chat history.</p>
+        <div class="sidebar-footer">
+            ✦ Your conversations are saved in this browser.
         </div>
 
-        <div class="chat-layout">
+    </aside>
 
-            <aside class="history-sidebar">
+    <main class="main">
 
-                <button
-                    type="button"
-                    class="new-chat-btn"
-                    id="newChatButton"
-                >
-                    + New Chat
-                </button>
+        <header class="topbar">
+            <h2>NEXORA AI</h2>
 
-                <h3>Chat History</h3>
+            <div class="status">
+                <span class="status-dot"></span>
+                AI Online
+            </div>
+        </header>
 
-                <div id="historyList"></div>
+        <div class="chat-messages" id="chatMessages">
 
-            </aside>
+            <div class="welcome" id="welcomeScreen">
+                <div class="welcome-icon">✦</div>
 
-            <div class="chat-main">
+                <h1>Welcome to <span>NEXORA AI</span></h1>
 
-                <div id="chatMessages"></div>
+                <p>
+                    Your intelligent AI assistant.
+                    Ask anything, explore ideas, learn something new,
+                    or create something amazing.
+                </p>
 
-                <form id="chatForm">
-
-                    <input
-                        id="promptBox"
-                        type="text"
-                        placeholder="Ask me anything..."
-                        autocomplete="off"
-                        required
-                    >
-
-                    <button
-                        id="sendButton"
-                        class="send-button"
-                        type="submit"
-                    >
-                        Send ↗
+                <div class="suggestions">
+                    <button class="suggestion" data-prompt="Explain artificial intelligence simply">
+                        ✧ Explain AI
                     </button>
 
-                </form>
+                    <button class="suggestion" data-prompt="Write a Python program for beginners">
+                        ⌘ Write Python
+                    </button>
 
+                    <button class="suggestion" data-prompt="Give me creative website ideas">
+                        ✦ Website Ideas
+                    </button>
+                </div>
             </div>
 
         </div>
 
-    </div>
+        <div class="input-area">
 
-</header>
+            <form class="chat-form" id="chatForm">
 
-<footer>
-    © 2026 NEXORA AI | Crafted with creativity
-</footer>
+                <input
+                    class="prompt-box"
+                    id="promptBox"
+                    type="text"
+                    placeholder="Ask NEXORA anything..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button class="send-button" id="sendButton" type="submit">
+                    Send ↗
+                </button>
+
+            </form>
+
+            <div class="input-note">
+                NEXORA AI can make mistakes. Verify important information.
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
 
 <script>
-const chatForm = document.getElementById("chatForm");
-const promptBox = document.getElementById("promptBox");
-const chatMessages = document.getElementById("chatMessages");
-const sendButton = document.getElementById("sendButton");
-const newChatButton = document.getElementById("newChatButton");
-const historyList = document.getElementById("historyList");
-
+const API_URL = "https://nexora-ai-backend-q9di.onrender.com/api/chat";
 const STORAGE_KEY = "nexora_private_chats_v1";
 
-let sessions = [];
+const chatMessages = document.getElementById("chatMessages");
+const promptBox = document.getElementById("promptBox");
+const chatForm = document.getElementById("chatForm");
+const sendButton = document.getElementById("sendButton");
+const historyList = document.getElementById("historyList");
+const newChatButton = document.getElementById("newChatButton");
 
-try {
-    sessions = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-} catch {
-    sessions = [];
+let chats = [];
+let currentChatId = null;
+let isLoading = false;
+
+function createId() {
+    return Date.now().toString() + Math.random().toString(36).slice(2);
 }
 
-let currentChatId = null;
-let chatHistory = [];
-
 function saveChats() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions));
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(chats));
+    } catch (error) {
+        console.error("Could not save chats:", error);
+    }
 }
 
 function getCurrentChat() {
-    return sessions.find(chat => chat.id === currentChatId);
+    return chats.find(chat => chat.id === currentChatId);
 }
 
 function createNewChat() {
-    const newChat = {
-        id: Date.now().toString(),
+    if (isLoading) return;
+
+    const chat = {
+        id: createId(),
         title: "New Chat",
-        history: []
+        messages: [],
+        createdAt: Date.now()
     };
 
-    sessions.unshift(newChat);
-
-    currentChatId = newChat.id;
-    chatHistory = [];
-
-    chatMessages.innerHTML = "";
-    promptBox.value = "";
+    chats.unshift(chat);
+    currentChatId = chat.id;
 
     saveChats();
     renderHistory();
+    renderConversation();
 
     promptBox.focus();
 }
@@ -458,24 +580,21 @@ function createNewChat() {
 function renderHistory() {
     historyList.innerHTML = "";
 
-    sessions.forEach(chat => {
+    chats.forEach(chat => {
         const button = document.createElement("button");
 
-        button.type = "button";
-        button.className = "history-item";
-
-        if (chat.id === currentChatId) {
-            button.classList.add("active");
-        }
+        button.className = "history-item" +
+            (chat.id === currentChatId ? " active" : "");
 
         button.textContent = chat.title;
+        button.title = chat.title;
 
         button.addEventListener("click", () => {
-            currentChatId = chat.id;
-            chatHistory = [...chat.history];
+            if (isLoading) return;
 
-            renderConversation();
+            currentChatId = chat.id;
             renderHistory();
+            renderConversation();
         });
 
         historyList.appendChild(button);
@@ -485,133 +604,218 @@ function renderHistory() {
 function renderConversation() {
     chatMessages.innerHTML = "";
 
-    chatHistory.forEach(item => {
-        const messageDiv = document.createElement("div");
+    const chat = getCurrentChat();
 
-        messageDiv.className =
-            "message " +
-            (item.role === "user"
-                ? "user-message"
-                : "ai-message");
+    if (!chat || chat.messages.length === 0) {
+        showWelcome();
+        return;
+    }
 
-        messageDiv.textContent = item.text;
-
-        chatMessages.appendChild(messageDiv);
+    chat.messages.forEach(message => {
+        addMessage(message.text, message.role);
     });
+}
 
+function showWelcome() {
+    const welcome = document.createElement("div");
+
+    welcome.className = "welcome";
+    welcome.id = "welcomeScreen";
+
+    welcome.innerHTML = `
+        <div class="welcome-icon">✦</div>
+        <h1>Welcome to <span>NEXORA AI</span></h1>
+        <p>Your intelligent AI assistant. Ask anything and explore ideas.</p>
+        <div class="suggestions">
+            <button class="suggestion" data-prompt="Explain artificial intelligence simply">✧ Explain AI</button>
+            <button class="suggestion" data-prompt="Write a Python program for beginners">⌘ Write Python</button>
+            <button class="suggestion" data-prompt="Give me creative website ideas">✦ Website Ideas</button>
+        </div>
+    `;
+
+    chatMessages.appendChild(welcome);
+}
+
+function addMessage(text, role) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "message " + (role === "user" ? "user" : "ai");
+
+    const label = document.createElement("div");
+    label.className = "message-label";
+    label.textContent = role === "user" ? "You" : "NEXORA AI";
+
+    const content = document.createElement("div");
+    content.className = "message-content";
+    content.textContent = text;
+
+    wrapper.appendChild(label);
+    wrapper.appendChild(content);
+
+    chatMessages.appendChild(wrapper);
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
-function addMessage(text, type) {
-    const messageDiv = document.createElement("div");
+function showTyping() {
+    const typing = document.createElement("div");
 
-    messageDiv.className = "message " + type;
-    messageDiv.textContent = text;
+    typing.className = "typing";
+    typing.id = "typingIndicator";
+    typing.textContent = "NEXORA AI is thinking...";
 
-    chatMessages.appendChild(messageDiv);
-
+    chatMessages.appendChild(typing);
     chatMessages.scrollTop = chatMessages.scrollHeight;
-
-    return messageDiv;
 }
 
-newChatButton.addEventListener("click", createNewChat);
+function removeTyping() {
+    const typing = document.getElementById("typingIndicator");
 
-chatForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
+    if (typing) {
+        typing.remove();
+    }
+}
 
-    const message = promptBox.value.trim();
-
-    if (!message || sendButton.disabled) return;
+async function sendMessage(message) {
+    if (isLoading || !message.trim()) return;
 
     if (!currentChatId) {
         createNewChat();
     }
 
-    const currentChat = getCurrentChat();
+    const chat = getCurrentChat();
 
-    if (!currentChat) return;
+    if (!chat) return;
 
-    addMessage(message, "user-message");
+    isLoading = true;
+    sendButton.disabled = true;
+    promptBox.disabled = true;
 
-    if (currentChat.title === "New Chat") {
-        currentChat.title = message.slice(0, 35);
-    }
+    const previousHistory = chat.messages.map(item => ({
+        role: item.role === "user" ? "user" : "model",
+        text: item.text
+    }));
 
-    chatHistory.push({
+    chat.messages.push({
         role: "user",
         text: message
     });
 
-    currentChat.history = [...chatHistory];
+    if (chat.title === "New Chat") {
+        chat.title = message.slice(0, 35) +
+            (message.length > 35 ? "..." : "");
+    }
 
     saveChats();
     renderHistory();
 
+    if (chatMessages.querySelector(".welcome")) {
+        chatMessages.innerHTML = "";
+    }
+
+    addMessage(message, "user");
+    showTyping();
+
     promptBox.value = "";
 
-    sendButton.disabled = true;
-    sendButton.textContent = "Thinking...";
-
-    const loadingMessage = addMessage(
-        "NEXORA AI is thinking...",
-        "ai-message"
-    );
-
     try {
-        const response = await fetch(
-            "https://nexora-ai-backend-q9di.onrender.com/api/chat",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    message: message,
-                    history: chatHistory.slice(0, -1)
-                })
-            }
-        );
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: message,
+                history: previousHistory
+            })
+        });
 
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.error || "Request failed");
+            throw new Error(data.error || "AI response failed.");
         }
 
-        loadingMessage.textContent = data.reply;
+        const reply = data.reply || "No response received.";
 
-        chatHistory.push({
+        chat.messages.push({
             role: "model",
-            text: data.reply
+            text: reply
         });
 
-        currentChat.history = [...chatHistory];
+        removeTyping();
+        addMessage(reply, "model");
 
         saveChats();
+        renderHistory();
 
     } catch (error) {
-        loadingMessage.textContent =
-            "Connection failed: " + error.message;
-    }
+        removeTyping();
 
-    sendButton.disabled = false;
-    sendButton.textContent = "Send ↗";
-    promptBox.focus();
+        const errorMessage =
+            "Connection error: " + error.message +
+            "\n\nPlease try again.";
+
+        addMessage(errorMessage, "model");
+
+        console.error("NEXORA Error:", error);
+
+    } finally {
+        isLoading = false;
+        sendButton.disabled = false;
+        promptBox.disabled = false;
+        promptBox.focus();
+    }
+}
+
+chatForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const message = promptBox.value.trim();
+
+    if (message) {
+        sendMessage(message);
+    }
 });
 
-// Restore saved chats when opening the website
-if (sessions.length > 0) {
-    currentChatId = sessions[0].id;
-    chatHistory = [...sessions[0].history];
+newChatButton.addEventListener("click", createNewChat);
 
-    renderConversation();
-    renderHistory();
-} else {
-    createNewChat();
+document.addEventListener("click", function(event) {
+    const suggestion = event.target.closest("[data-prompt]");
+
+    if (suggestion && !isLoading) {
+        promptBox.value = suggestion.dataset.prompt;
+        sendMessage(promptBox.value.trim());
+    }
+});
+
+function loadChats() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        if (saved) {
+            chats = JSON.parse(saved);
+        }
+    } catch (error) {
+        chats = [];
+        console.error("Could not load saved chats:", error);
+    }
+
+    if (!Array.isArray(chats)) {
+        chats = [];
+    }
+
+    if (chats.length === 0) {
+        createNewChat();
+    } else {
+        currentChatId = chats[0].id;
+        renderHistory();
+        renderConversation();
+    }
 }
+
+loadChats();
 </script>
 
 </body>
 </html>
+
 
