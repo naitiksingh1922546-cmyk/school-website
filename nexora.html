@@ -815,6 +815,72 @@ function loadChats() {
 loadChats();
 </script>
 
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
+import {
+    getAuth,
+    GoogleAuthProvider,
+    signInWithPopup,
+    signOut,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyAE3eeA51ySkHN7IOu2lNKfWAYj4pdJ6HQ",
+    authDomain: "nexora-ai-9aa44.firebaseapp.com",
+    projectId: "nexora-ai-9aa44",
+    storageBucket: "nexora-ai-9aa44.firebasestorage.app",
+    messagingSenderId: "206880281582",
+    appId: "1:206880281582:web:f15a6f1724d2c3b25d34ff",
+    measurementId: "G-J7N84Y56HT"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+const loginButton = document.createElement("button");
+
+loginButton.textContent = "Continue with Google";
+loginButton.style.cssText = `
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:12px;
+    background:#ffffff12;
+    border:1px solid #ffffff30;
+    color:white;
+    cursor:pointer;
+`;
+
+document.getElementById("newChatButton")
+    .insertAdjacentElement("afterend", loginButton);
+
+loginButton.addEventListener("click", async () => {
+    try {
+        if (auth.currentUser) {
+            await signOut(auth);
+        } else {
+            await signInWithPopup(auth, provider);
+        }
+    } catch (error) {
+        alert("Login failed: " + error.message);
+        console.error(error);
+    }
+});
+
+onAuthStateChanged(auth, user => {
+    if (user) {
+        loginButton.textContent = "Sign out · " + (user.displayName || user.email);
+    } else {
+        loginButton.textContent = "Continue with Google";
+    }
+});
+</script>
+</body>
+</html>
+
 </body>
 </html>
 
