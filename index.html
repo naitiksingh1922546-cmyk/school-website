@@ -361,5 +361,71 @@ footer {
     <p>© 2026 Naitik Singh | School Project</p>
 </footer>
 
+<section id="nexora">
+    <h2 class="section-title">
+        NEXORA <span class="gradient">AI</span>
+    </h2>
+
+    <p class="subtitle">Ask anything. Get instant answers.</p>
+
+    <div class="profile">
+        <form id="chatForm">
+            <input
+                id="promptBox"
+                type="text"
+                placeholder="Ask NEXORA AI anything..."
+                required
+                style="width:100%;padding:16px;border-radius:20px;border:1px solid #ffffff30;background:#ffffff15;color:white;"
+            >
+
+            <button type="submit" class="button" style="border:none;cursor:pointer;">
+                Ask AI ↗
+            </button>
+        </form>
+
+        <p id="answer" style="white-space:pre-wrap;"></p>
+    </div>
+</section>
+
+<script>
+const chatForm = document.getElementById("chatForm");
+const promptBox = document.getElementById("promptBox");
+const answer = document.getElementById("answer");
+
+chatForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const message = promptBox.value.trim();
+
+    if (!message) return;
+
+    answer.textContent = "Connecting to NEXORA AI...";
+
+    try {
+        const response = await fetch(
+            "https://nexora-ai-backend-q9di.onrender.com/api/chat",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ message })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Request failed");
+        }
+
+        answer.textContent = data.reply;
+
+    } catch (error) {
+        answer.textContent = "Connection failed: " + error.message;
+    }
+});
+</script>
+
 </body>
 </html>
