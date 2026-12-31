@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA AI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080b18;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 20% 20%, #6655ff66, transparent 35%),
+        radial-gradient(circle at 80% 40%, #00cfff44, transparent 35%),
+        radial-gradient(circle at 50% 90%, #a855f755, transparent 40%),
+        #080b18;
+}
+
+nav {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 1000px;
+    padding: 18px 25px;
+    border: 1px solid #ffffff25;
+    border-radius: 50px;
+    background: #ffffff12;
+    backdrop-filter: blur(30px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #8be9ff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 20px 50px;
+    text-align: center;
+}
+
+.tag {
+    padding: 12px 20px;
+    border: 1px solid #ffffff25;
+    border-radius: 50px;
+    background: #ffffff12;
+    color: #b9caff;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(50px, 9vw, 95px);
+    letter-spacing: -4px;
+}
+
+.gradient {
+    background: linear-gradient(90deg, #aaa1ff, #75e4ff, #e6b5ff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 600px;
+    color: #c0c5d5;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+.chat-container {
+    width: 100%;
+    max-width: 750px;
+    margin-top: 45px;
+    padding: 25px;
+    border: 1px solid #ffffff25;
+    border-radius: 30px;
+    background: #ffffff10;
+    backdrop-filter: blur(30px);
+    box-shadow: 0 20px 80px #00000030;
+}
+
+.chat-header {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.chat-header h2 {
+    font-size: 20px;
+}
+
+.chat-header p {
+    color: #aeb7ca;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+form {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 17px 20px;
+    border: 1px solid #ffffff25;
+    border-radius: 20px;
+    background: #ffffff12;
+    color: white;
+    outline: none;
+    font-size: 15px;
+}
+
+input::placeholder {
+    color: #aeb7ca;
+}
+
+button {
+    padding: 0 22px;
+    border: none;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #aaa1ff, #75e4ff);
+    color: #080b18;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px #8be9ff50;
+}
+
+#answer {
+    margin-top: 20px;
+    text-align: left;
+    color: #dce3f5;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #8993aa;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    nav {
+        padding: 15px 20px;
+    }
+
+    h1 {
+        letter-spacing: -2px;
+    }
+
+    .chat-container {
+        padding: 18px;
+    }
+
+    form {
+        flex-direction: column;
+    }
+
+    button {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<nav>
+    <div class="logo">NEXORA<span> AI</span></div>
+    <a href="#home">✦ Home</a>
+</nav>
+
+<header class="hero" id="home">
+
+    <div class="tag">✦ NEXT GENERATION INTELLIGENCE</div>
+
+    <h1>
+        Meet <span class="gradient">NEXORA.</span>
+    </h1>
+
+    <p>
+        Your intelligent AI assistant.
+        Ask questions, explore ideas, and discover
+        something extraordinary.
+    </p>
+
+    <div class="chat-container">
+
+        <div class="chat-header">
+            <h2>✦ NEXORA AI</h2>
+            <p>Your AI conversation starts here.</p>
+        </div>
+
+        <form id="chatForm">
+            <input
+                id="promptBox"
+                type="text"
+                placeholder="Ask me anything..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit">Send ↗</button>
+        </form>
+
+        <p id="answer"></p>
+
+    </div>
+
+</header>
+
+<footer>
+    © 2026 NEXORA AI | Crafted with creativity
+</footer>
+
+<script>
+const chatForm = document.getElementById("chatForm");
+const promptBox = document.getElementById("promptBox");
+const answer = document.getElementById("answer");
+
+chatForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const message = promptBox.value.trim();
+
+    if (!message) return;
+
+    answer.textContent = "Connecting to NEXORA AI...";
+
+    try {
+        const response = await fetch(
+            "https://nexora-ai-backend-q9di.onrender.com/api/chat",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ message })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Request failed");
+        }
+
+        answer.textContent = data.reply;
+
+    } catch (error) {
+        answer.textContent = "Connection failed: " + error.message;
+    }
+});
+</script>
+
+</body>
+</html>
