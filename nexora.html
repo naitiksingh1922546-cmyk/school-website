@@ -235,7 +235,7 @@ footer {
             <h2>✦ NEXORA AI</h2>
             <p>Your AI conversation starts here.</p>
         </div>
-
+const chatHistory = [];
         <form id="chatForm">
             <input
                 id="promptBox"
@@ -273,16 +273,19 @@ chatForm.addEventListener("submit", async function(event) {
     answer.textContent = "Connecting to NEXORA AI...";
 
     try {
-        const response = await fetch(
-            "https://nexora-ai-backend-q9di.onrender.com/api/chat",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({ message })
-            }
-        );
+      const response = await fetch(
+    "https://nexora-ai-backend-q9di.onrender.com/api/chat",
+    {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            message,
+            history: chatHistory
+        })
+    }
+);
 
         const data = await response.json();
 
@@ -291,7 +294,8 @@ chatForm.addEventListener("submit", async function(event) {
         }
 
         answer.textContent = data.reply;
-
+chatHistory.push({ role: "user", text: message });
+chatHistory.push({ role: "model", text: data.reply });
     } catch (error) {
         answer.textContent = "Connection failed: " + error.message;
     }
