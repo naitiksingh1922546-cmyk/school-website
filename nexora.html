@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,1344 +7,234 @@
 <link rel="canonical" href="https://naitiksingh1922546-cmyk.github.io/school-website/nexora.html">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="NEXORA AI — Your Intelligent AI Assistant">
-<meta property="og:description" content="Meet NEXORA AI, your intelligent assistant for learning, coding, creativity and everyday questions.">
+<meta property="og:title" content="NEXORA AI — Your Intelligent Assistant">
+<meta property="og:description" content="Your intelligent assistant for learning, coding and creativity.">
 <meta property="og:url" content="https://naitiksingh1922546-cmyk.github.io/school-website/nexora.html">
-<meta property="og:site_name" content="NEXORA AI">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="NEXORA AI">
-<meta name="twitter:description" content="Your intelligent AI assistant for learning, coding and creativity.">
 <meta name="theme-color" content="#080910">
 <link rel="icon" type="image/png" href="nexora-logo.png">
 <title>NEXORA AI — Your Intelligent Assistant</title>
-
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-
-:root{
---bg:#080910;
---glass:rgba(255,255,255,.055);
---border:rgba(255,255,255,.12);
---text:#f4f4ff;
---muted:#9294aa;
---accent:#8b7cff;
---panel:#171722;
---input:rgba(255,255,255,.05);
-}
-
-body{
-font-family:Inter,system-ui,-apple-system,Arial,sans-serif;
-background:
-radial-gradient(ellipse at 10% 0%,#29204d 0%,transparent 38%),
-radial-gradient(ellipse at 100% 100%,#142b45 0%,transparent 38%),
-var(--bg);
-color:var(--text);
-min-height:100vh;
-transition:background .25s,color .25s;
-}
-
-body.light{
---bg:#eef0fa;
---glass:rgba(255,255,255,.72);
---border:rgba(30,35,65,.13);
---text:#20213a;
---muted:#686b83;
---panel:#fff;
---input:rgba(30,35,65,.05);
-background:
-radial-gradient(ellipse at 10% 0%,#dcd5ff 0%,transparent 38%),
-radial-gradient(ellipse at 100% 100%,#d2e9ff 0%,transparent 38%),
-var(--bg);
-}
-
-button,input{font:inherit}
-button{cursor:pointer}
-
-.app{
-display:flex;
-gap:15px;
-padding:15px;
-min-height:100vh;
-}
-
-.sidebar{
-width:270px;
-flex-shrink:0;
-padding:20px;
-background:var(--glass);
-border:1px solid var(--border);
-border-radius:24px;
-backdrop-filter:blur(25px);
-display:flex;
-flex-direction:column;
-}
-
-.logo{
-display:flex;
-align-items:center;
-gap:10px;
-font-size:23px;
-font-weight:800;
-letter-spacing:1.5px;
-margin-bottom:22px;
-}
-
-.logo img{
-width:55px;
-height:55px;
-object-fit:contain;
-border-radius:10px;
-flex-shrink:0;
-}
-
-.logo span{color:var(--accent)}
-
-.new-chat,.login-btn,.tool-button{
-width:100%;
-padding:13px;
-border-radius:14px;
-color:white;
-background:linear-gradient(135deg,#7666ff,#a18aff);
-border:0;
-font-weight:600;
-margin-bottom:10px;
-}
-
-.login-btn,.tool-button{
-background:var(--input);
-border:1px solid var(--border);
-color:var(--text);
-font-size:13px;
-}
-
-.section-title{
-font-size:11px;
-color:var(--muted);
-letter-spacing:1.5px;
-margin:20px 0 10px;
-}
-
-.history-list{
-display:flex;
-flex-direction:column;
-gap:7px;
-overflow-y:auto;
-}
-
-.history-row{
-display:flex;
-gap:5px;
-align-items:center;
-}
-
-.history-item{
-flex:1;
-min-width:0;
-padding:11px;
-text-align:left;
-border-radius:12px;
-background:transparent;
-color:var(--text);
-font-size:13px;
-overflow:hidden;
-white-space:nowrap;
-text-overflow:ellipsis;
-border:0;
-}
-
-.history-item:hover{background:var(--input)}
-.history-item.active{background:#7666ff30}
-
-.small-action{
-background:transparent;
-color:var(--muted);
-border:0;
-border-radius:9px;
-padding:8px;
-font-size:14px;
-}
-
-.small-action:hover{background:var(--input)}
-.delete-action{color:#ff8585}
-
-.sidebar-footer{
-margin-top:auto;
-padding-top:20px;
-color:var(--muted);
-font-size:11px;
-line-height:1.6;
-}
-
-.main{
-flex:1;
-min-width:0;
-display:flex;
-flex-direction:column;
-border:1px solid var(--border);
-background:var(--glass);
-backdrop-filter:blur(20px);
-border-radius:24px;
-overflow:hidden;
-}
-
-.topbar{
-padding:17px 22px;
-border-bottom:1px solid var(--border);
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-flex-wrap:wrap;
-}
-
-.topbar h2{font-size:16px;font-weight:650}
-
-.topbar-actions{
-display:flex;
-align-items:center;
-gap:12px;
-}
-
-.status{
-font-size:12px;
-color:#83e8b0;
-display:flex;
-align-items:center;
-gap:7px;
-}
-
-.status-dot{
-width:7px;
-height:7px;
-border-radius:50%;
-background:#83e8b0;
-box-shadow:0 0 9px #83e8b0;
-}
-
-.icon-button{
-padding:9px 12px;
-border:1px solid var(--border);
-border-radius:11px;
-background:var(--input);
-color:var(--text);
-font-size:13px;
-}
-
-.icon-button:hover{border-color:var(--accent)}
-
-.chat-messages{
-flex:1;
-min-height:300px;
-overflow-y:auto;
-padding:28px;
-display:flex;
-flex-direction:column;
-gap:20px;
-}
-
-.welcome{
-margin:auto;
-text-align:center;
-max-width:570px;
-padding:25px 10px;
-}
-
-.welcome-icon{
-width:65px;
-height:65px;
-border-radius:22px;
-margin:0 auto 20px;
-display:grid;
-place-items:center;
-font-size:30px;
-background:linear-gradient(135deg,#7565ff,#b09bff);
-box-shadow:0 0 40px #7666ff40;
-color:white;
-}
-
-.welcome h1{
-font-size:clamp(28px,4vw,45px);
-letter-spacing:-1.5px;
-margin-bottom:12px;
-}
-
-.welcome h1 span{
-background:linear-gradient(90deg,#a99aff,#7de1ff);
--webkit-background-clip:text;
-background-clip:text;
-color:transparent;
-}
-
-.welcome p{
-color:var(--muted);
-line-height:1.7;
-}
-
-.suggestions{
-display:flex;
-gap:9px;
-justify-content:center;
-flex-wrap:wrap;
-margin-top:25px;
-}
-
-.suggestion{
-padding:11px 14px;
-border-radius:13px;
-border:1px solid var(--border);
-background:var(--glass);
-color:var(--text);
-font-size:12px;
-}
-
-.suggestion:hover{
-border-color:var(--accent);
-background:#7666ff20;
-}
-
-.message{
-max-width:85%;
-display:flex;
-flex-direction:column;
-gap:7px;
-line-height:1.7;
-overflow-wrap:anywhere;
-}
-
-.message.user{align-self:flex-end}
-.message.ai{align-self:flex-start}
-
-.message-label{
-font-size:10px;
-color:var(--muted);
-letter-spacing:1px;
-text-transform:uppercase;
-}
-
-.message-content{
-padding:14px 17px;
-border-radius:17px;
-white-space:pre-wrap;
-}
-
-.user .message-content{
-background:linear-gradient(135deg,#7061e9,#8b7cff);
-color:white;
-border-bottom-right-radius:5px;
-}
-
-.ai .message-content{
-background:var(--input);
-border:1px solid var(--border);
-border-bottom-left-radius:5px;
-}
-
-.message-tools{
-display:flex;
-gap:8px;
-align-items:center;
-font-size:10px;
-color:var(--muted);
-}
-
-.message-tools button{
-border:0;
-background:transparent;
-color:var(--muted);
-font-size:11px;
-padding:3px 5px;
-}
-
-.message-tools button:hover{color:var(--accent)}
-
-.typing{
-color:var(--muted);
-font-size:13px;
-padding:8px;
-}
-
-.input-area{
-padding:18px 23px 22px;
-border-top:1px solid var(--border);
-}
-
-.chat-form{
-display:flex;
-gap:10px;
-padding:8px;
-border-radius:17px;
-background:var(--input);
-border:1px solid var(--border);
-}
-
-.chat-form:focus-within{border-color:#8b7cff80}
-
-.prompt-box{
-flex:1;
-min-width:0;
-padding:12px;
-background:transparent;
-border:0;
-outline:0;
-color:var(--text);
-}
-
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#080910;--panel:rgba(255,255,255,.055);--border:rgba(255,255,255,.12);--text:#f4f4ff;--muted:#999bb0;--accent:#8b7cff;--input:rgba(255,255,255,.07)}
+body{font-family:Inter,system-ui,-apple-system,Arial,sans-serif;background:radial-gradient(ellipse at 10% 0%,#29204d 0%,transparent 38%),radial-gradient(ellipse at 100% 100%,#142b45 0%,transparent 38%),var(--bg);color:var(--text);min-height:100vh;transition:.2s}
+body.light{--bg:#eef0fa;--panel:rgba(255,255,255,.75);--border:rgba(35,35,70,.15);--text:#202137;--muted:#666981;--input:#fff;background:radial-gradient(ellipse at 10% 0%,#d8d0ff 0%,transparent 40%),radial-gradient(ellipse at 100% 100%,#c9e9ff 0%,transparent 40%),var(--bg)}
+button,input{font:inherit}button{cursor:pointer}
+.app{display:flex;gap:15px;padding:15px;min-height:100vh}
+.sidebar{width:270px;flex-shrink:0;padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:24px;backdrop-filter:blur(25px);display:flex;flex-direction:column}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;letter-spacing:1px;margin-bottom:22px}
+.logo img{width:48px;height:48px;object-fit:contain;border-radius:10px}.logo span{color:var(--accent)}
+.new-chat,.login-btn{width:100%;padding:12px;border-radius:13px;color:white;background:linear-gradient(135deg,#7666ff,#a18aff);border:0;font-weight:650;margin-bottom:9px}
+.login-btn{background:var(--input);border:1px solid var(--border);color:var(--text);font-size:12px;overflow-wrap:anywhere}
+.section-title{font-size:11px;color:var(--muted);letter-spacing:1.5px;margin:18px 0 10px}
+.history-list{display:flex;flex-direction:column;gap:7px;overflow-y:auto;max-height:48vh}
+.history-row{display:flex;gap:4px;align-items:center}
+.history-item{flex:1;min-width:0;padding:10px;text-align:left;border-radius:11px;background:transparent;color:var(--text);font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border:0}
+.history-item:hover,.history-item.active{background:#8b7cff2b}
+.small-action{background:transparent;color:var(--muted);border:0;border-radius:8px;padding:7px}
+.sidebar-footer{margin-top:auto;padding-top:15px;color:var(--muted);font-size:11px;line-height:1.7}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;border:1px solid var(--border);background:var(--panel);backdrop-filter:blur(20px);border-radius:24px;overflow:hidden}
+.topbar{padding:16px 22px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.topbar h2{font-size:16px}.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.status{font-size:11px;color:#36c98a;display:flex;align-items:center;gap:6px;margin-right:5px}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#36c98a}
+.top-btn{padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--input);color:var(--text);font-size:11px}
+.chat-messages{flex:1;min-height:300px;overflow-y:auto;padding:26px;display:flex;flex-direction:column;gap:18px}
+.welcome{margin:auto;text-align:center;max-width:570px;padding:25px 10px}
+.welcome-icon{width:65px;height:65px;border-radius:22px;margin:0 auto 18px;display:grid;place-items:center;font-size:30px;background:linear-gradient(135deg,#7565ff,#b09bff);box-shadow:0 0 40px #7666ff40;color:white}
+.welcome h1{font-size:clamp(27px,4vw,43px);letter-spacing:-1px;margin-bottom:12px}.welcome h1 span{background:linear-gradient(90deg,#a99aff,#7de1ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome p{color:var(--muted);line-height:1.7}
+.suggestions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:23px}
+.suggestion{padding:10px 13px;border-radius:12px;border:1px solid var(--border);background:var(--input);color:var(--text);font-size:12px}
+.message{max-width:88%;display:flex;flex-direction:column;gap:6px;line-height:1.65;overflow-wrap:anywhere}.message.user{align-self:flex-end}.message.ai{align-self:flex-start}
+.message-head{display:flex;gap:10px;align-items:center;font-size:10px;color:var(--muted);letter-spacing:.5px}
+.message-content{padding:13px 16px;border-radius:16px;white-space:pre-wrap}
+.user .message-content{background:linear-gradient(135deg,#7061e9,#8b7cff);color:white;border-bottom-right-radius:5px}
+.ai .message-content{background:var(--input);border:1px solid var(--border);border-bottom-left-radius:5px}
+.message-tools{display:flex;gap:6px}.message-tool{border:1px solid var(--border);border-radius:8px;background:var(--input);color:var(--muted);padding:5px 8px;font-size:10px}
+.typing{color:var(--muted);font-size:12px;padding:8px}
+.input-area{padding:16px 20px 19px;border-top:1px solid var(--border)}
+.chat-form{display:flex;gap:8px;padding:7px;border-radius:16px;background:var(--input);border:1px solid var(--border)}
+.chat-form:focus-within{border-color:#8b7cff}
+.prompt-box{flex:1;min-width:0;padding:11px;background:transparent;border:0;outline:0;color:var(--text)}
 .prompt-box::placeholder{color:var(--muted)}
-
-.send-button{
-padding:0 20px;
-border:0;
-border-radius:12px;
-color:white;
-font-weight:600;
-background:linear-gradient(135deg,#7666ff,#a18aff);
-}
-
-.send-button:disabled{
-opacity:.5;
-cursor:not-allowed;
-}
-
-.voice-button{
-padding:0 14px;
-border:1px solid var(--border);
-border-radius:12px;
-background:var(--input);
-color:var(--text);
-}
-
-.voice-button.listening{
-background:#e84c6a;
-color:white;
-border-color:#e84c6a;
-}
-
-.voice-status{
-min-height:16px;
-text-align:center;
-color:var(--muted);
-font-size:11px;
-margin-top:7px;
-}
-
-.input-note{
-text-align:center;
-color:var(--muted);
-font-size:10px;
-margin-top:8px;
-}
-
-.modal-backdrop{
-position:fixed;
-inset:0;
-background:#0009;
-display:none;
-place-items:center;
-padding:20px;
-z-index:10;
-backdrop-filter:blur(8px);
-}
-
-.modal-backdrop.show{display:grid}
-
-.modal{
-width:min(430px,100%);
-max-height:85vh;
-overflow-y:auto;
-padding:24px;
-border-radius:20px;
-background:var(--panel);
-color:var(--text);
-border:1px solid var(--border);
-box-shadow:0 20px 70px #0005;
-}
-
-.modal h3{margin-bottom:15px}
-
-.modal input{
-width:100%;
-padding:12px;
-border-radius:10px;
-background:var(--input);
-color:var(--text);
-border:1px solid var(--border);
-outline:none;
-}
-
-.modal-actions{
-display:flex;
-gap:10px;
-margin-top:15px;
-}
-
-.modal-actions button{
-flex:1;
-padding:11px;
-border-radius:10px;
-border:1px solid var(--border);
-color:var(--text);
-background:var(--input);
-}
-
-.modal-actions .primary{
-background:#7666ff;
-border:0;
-color:white;
-}
-
-.profile-avatar{
-width:70px;
-height:70px;
-border-radius:50%;
-display:grid;
-place-items:center;
-margin:0 auto 14px;
-background:linear-gradient(135deg,#7666ff,#a18aff);
-color:white;
-font-size:27px;
-font-weight:700;
-overflow:hidden;
-}
-
-.profile-avatar img{
-width:100%;
-height:100%;
-object-fit:cover;
-}
-
-.profile-name{
-text-align:center;
-font-size:19px;
-font-weight:700;
-}
-
-.profile-email{
-text-align:center;
-font-size:12px;
-color:var(--muted);
-margin:6px 0 20px;
-overflow-wrap:anywhere;
-}
-
-.stats-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:10px;
-}
-
-.stat-card{
-padding:15px;
-border:1px solid var(--border);
-border-radius:13px;
-background:var(--input);
-}
-
-.stat-card strong{
-display:block;
-font-size:23px;
-color:var(--accent);
-}
-
-.stat-card span{
-font-size:11px;
-color:var(--muted);
-}
-
-@media(max-width:700px){
-.app{
-flex-direction:column;
-padding:8px;
-gap:8px;
-}
-
-.sidebar{
-width:100%;
-padding:13px;
-border-radius:18px;
-}
-
-.logo{
-font-size:20px;
-margin-bottom:12px;
-}
-
-.logo img{width:45px;height:45px}
-
-.new-chat,.login-btn,.tool-button{
-padding:11px;
-margin-bottom:7px;
-}
-
-.section-title{margin:10px 0 8px}
-
-.history-list{
-flex-direction:row;
-overflow-x:auto;
-}
-
-.history-row{min-width:165px}
-.history-item{min-width:0}
-.sidebar-footer{display:none}
-
-.main{
-min-height:68vh;
-border-radius:18px;
-}
-
-.topbar{padding:13px}
-.topbar-actions{gap:7px}
-.status{font-size:10px}
-.icon-button{padding:8px;font-size:11px}
-.chat-messages{padding:16px 12px}
-.input-area{padding:12px}
-.message{max-width:95%}
-.welcome h1{font-size:29px}
-.send-button{padding:0 13px}
-.voice-button{padding:0 11px}
-}
+.send-button{padding:0 17px;border:0;border-radius:11px;color:white;font-weight:600;background:linear-gradient(135deg,#7666ff,#a18aff)}
+.send-button:disabled{opacity:.5;cursor:not-allowed}
+.voice-button{width:44px;min-width:44px;border:1px solid var(--border);border-radius:11px;background:var(--input);color:var(--text);font-size:19px}
+.voice-button.listening{background:#d94b65;color:white;animation:pulse 1s infinite alternate}
+@keyframes pulse{to{box-shadow:0 0 0 7px #ff829700}}
+.input-note{text-align:center;color:var(--muted);font-size:10px;margin-top:9px}
+.modal-backdrop{position:fixed;inset:0;background:#0009;display:none;place-items:center;padding:20px;z-index:10;backdrop-filter:blur(8px)}
+.modal-backdrop.show{display:grid}.modal{width:min(410px,100%);padding:22px;border-radius:20px;background:#191927;color:#f5f5ff;border:1px solid #ffffff22}
+.modal h3{margin-bottom:14px}.modal input{width:100%;padding:12px;border-radius:10px;background:#ffffff10;color:white;border:1px solid #ffffff25;outline:none}
+.modal-actions{display:flex;gap:10px;margin-top:14px}.modal-actions button{flex:1;padding:10px;border-radius:10px;border:1px solid #ffffff25;color:white;background:#ffffff10}.modal-actions .primary{background:#7666ff;border:0}
+.profile-line{display:flex;align-items:center;gap:12px;margin-bottom:14px}.profile-line img{width:48px;height:48px;border-radius:50%;object-fit:cover}.profile-avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#7666ff;font-size:22px}
+@media(max-width:700px){.app{flex-direction:column;padding:8px;gap:8px}.sidebar{width:100%;padding:12px;border-radius:17px}.logo{font-size:18px;margin-bottom:10px}.logo img{width:40px;height:40px}.new-chat,.login-btn{padding:10px;margin-bottom:6px}.section-title{margin:8px 0}.history-list{flex-direction:row;overflow-x:auto;max-height:none}.history-row{min-width:150px}.sidebar-footer{display:none}.main{min-height:68vh;border-radius:17px}.topbar{padding:12px}.topbar h2{font-size:14px}.top-actions{gap:5px}.top-btn{padding:7px;font-size:10px}.chat-messages{padding:15px 11px}.input-area{padding:11px}.message{max-width:96%}.send-button{padding:0 12px}.welcome h1{font-size:28px}}
 </style>
 </head>
-
 <body>
 <div class="app">
-
 <aside class="sidebar">
-
-<div class="logo">
-<img src="nexora-logo.png" alt="NEXORA AI Logo">
-NEXORA <span>AI</span>
-</div>
-
-<button class="new-chat" id="newChatButton">＋ New Chat</button>
-<button class="login-btn" id="googleLoginButton">🌐 Continue with Google</button>
-<button class="tool-button" id="profileButton">👤 Profile Dashboard</button>
-
-<div class="section-title">CHAT HISTORY</div>
-<div class="history-list" id="historyList"></div>
-
-<div class="sidebar-footer">
-✦ NEXORA AI<br>
-Conversations are saved in this browser.
-</div>
-
+  <div class="logo"><img src="nexora-logo.png" alt="NEXORA AI Logo">NEXORA <span>AI</span></div>
+  <button class="new-chat" id="newChatButton">＋ New Chat</button>
+  <button class="login-btn" id="googleLoginButton">🌐 Continue with Google</button>
+  <div class="section-title">CHAT HISTORY</div>
+  <div class="history-list" id="historyList"></div>
+  <div class="sidebar-footer">✦ NEXORA AI<br>Conversations are saved in this browser.</div>
 </aside>
-
 <main class="main">
-
-<header class="topbar">
-<h2>NEXORA AI</h2>
-<div class="topbar-actions">
-<div class="status">
-<span class="status-dot"></span>
-AI Online
-</div>
-<button class="icon-button" id="themeButton">☀️ Light</button>
-<button class="icon-button" id="exportTxtButton">TXT ↓</button>
-<button class="icon-button" id="exportPdfButton">PDF ↓</button>
-</div>
-</header>
-
-<div class="chat-messages" id="chatMessages">
-<div class="welcome">
-<div class="welcome-icon">✦</div>
-<h1>Welcome to <span>NEXORA AI</span></h1>
-<p>Your intelligent AI assistant. Ask questions, explore ideas, learn coding, and create something amazing.</p>
-<div class="suggestions">
-<button class="suggestion" data-prompt="Explain artificial intelligence simply">✧ Explain AI</button>
-<button class="suggestion" data-prompt="Write a Python program for beginners">⌘ Write Python</button>
-<button class="suggestion" data-prompt="Give me creative website ideas">✦ Website Ideas</button>
-</div>
-</div>
-</div>
-
-<div class="input-area">
-<form class="chat-form" id="chatForm">
-<input class="prompt-box" id="promptBox" placeholder="Ask NEXORA anything..." autocomplete="off" required>
-<button class="voice-button" id="voiceButton" type="button" title="Voice input">🎤</button>
-<button class="send-button" id="sendButton" type="submit">Send ↗</button>
-</form>
-<div class="voice-status" id="voiceStatus"></div>
-<div class="input-note">AI can make mistakes. Verify important information.</div>
-</div>
-
+  <header class="topbar">
+    <h2>NEXORA AI</h2>
+    <div class="top-actions">
+      <div class="status"><span class="status-dot"></span>AI Online</div>
+      <button class="top-btn" id="themeButton" type="button">☀️ Light</button>
+      <button class="top-btn" id="exportButton" type="button">⇩ Export</button>
+      <button class="top-btn" id="profileButton" type="button">👤 Profile</button>
+    </div>
+  </header>
+  <div class="chat-messages" id="chatMessages">
+    <div class="welcome"><div class="welcome-icon">✦</div><h1>Welcome to <span>NEXORA AI</span></h1><p>Your intelligent AI assistant. Ask questions, explore ideas, learn coding, and create something amazing.</p>
+      <div class="suggestions">
+        <button class="suggestion" data-prompt="Explain artificial intelligence simply">✧ Explain AI</button>
+        <button class="suggestion" data-prompt="Write a Python program for beginners">⌘ Write Python</button>
+        <button class="suggestion" data-prompt="Give me creative website ideas">✦ Website Ideas</button>
+      </div>
+    </div>
+  </div>
+  <div class="input-area">
+    <form class="chat-form" id="chatForm">
+      <input class="prompt-box" id="promptBox" placeholder="Ask NEXORA anything..." autocomplete="off" required>
+      <button class="voice-button" id="voiceButton" type="button" title="Hindi voice input">🎙️</button>
+      <button class="send-button" id="sendButton" type="submit">Send ➤</button>
+    </form>
+    <div class="input-note">NEXORA AI can make mistakes. Check important information.</div>
+  </div>
 </main>
 </div>
 
 <div class="modal-backdrop" id="renameModal">
-<div class="modal">
-<h3>Rename conversation</h3>
-<input id="renameInput" maxlength="80" placeholder="Enter chat name">
-<div class="modal-actions">
-<button id="cancelRename">Cancel</button>
-<button class="primary" id="saveRename">Save</button>
+  <div class="modal">
+    <h3>Rename conversation</h3>
+    <input id="renameInput" maxlength="60" placeholder="Enter chat name">
+    <div class="modal-actions"><button id="cancelRename">Cancel</button><button class="primary" id="saveRename">Save</button></div>
+  </div>
 </div>
-</div>
-</div>
-
 <div class="modal-backdrop" id="profileModal">
-<div class="modal">
-<h3 style="text-align:center">✦ Profile Dashboard</h3>
-<div class="profile-avatar" id="profileAvatar">N</div>
-<div class="profile-name" id="profileName">Guest User</div>
-<div class="profile-email" id="profileEmail">Not signed in</div>
-<div class="stats-grid">
-<div class="stat-card">
-<strong id="totalChats">0</strong>
-<span>Total conversations</span>
-</div>
-<div class="stat-card">
-<strong id="totalMessages">0</strong>
-<span>Total messages</span>
-</div>
-</div>
-<div class="modal-actions">
-<button id="closeProfile">Close</button>
-</div>
-</div>
+  <div class="modal">
+    <h3>Your Profile</h3>
+    <div class="profile-line"><div class="profile-avatar" id="profileAvatar">👤</div><div><strong id="profileName">Guest User</strong><div id="profileEmail" style="font-size:12px;color:#aaa;margin-top:4px">Not signed in</div></div></div>
+    <p id="profileStats" style="font-size:13px;line-height:1.8;color:#ccc"></p>
+    <div class="modal-actions"><button class="primary" id="closeProfile">Close</button></div>
+  </div>
 </div>
 
 <script>
-const API_URL = "https://nexora-ai-backend-q9di.onrender.com/api/chat";
-const STORAGE_KEY = "nexora_private_chats_v1";
-const THEME_KEY = "nexora_theme_v1";
+const API_URL="https://nexora-ai-backend-q9di.onrender.com/api/chat";
+const STORAGE_KEY="nexora_private_chats_v1";
+let chats=loadSavedChats(),currentChatId=chats[0]?.id||null,isLoading=false,renameChatId=null;
+let recognition=null,isListening=false;
+let signedInUser=null;
+const $=id=>document.getElementById(id);
+const chatMessages=$("chatMessages"),promptBox=$("promptBox"),chatForm=$("chatForm"),sendButton=$("sendButton"),historyList=$("historyList"),voiceButton=$("voiceButton");
 
-const chats = loadSavedChats();
-let currentChatId = chats[0]?.id || null;
-let isLoading = false;
-let renameChatId = null;
-let currentUser = null;
-let recognition = null;
-let isListening = false;
-
-const chatMessages = document.getElementById("chatMessages");
-const promptBox = document.getElementById("promptBox");
-const chatForm = document.getElementById("chatForm");
-const sendButton = document.getElementById("sendButton");
-const historyList = document.getElementById("historyList");
-const voiceButton = document.getElementById("voiceButton");
-const voiceStatus = document.getElementById("voiceStatus");
-
-function loadSavedChats(){
-    try{
-        const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
-        return Array.isArray(data)?data:[];
-    }catch{
-        return [];
-    }
-}
-
-function saveChats(){
-    try{
-        localStorage.setItem(STORAGE_KEY,JSON.stringify(chats));
-    }catch(error){
-        console.error("Save error",error);
-    }
-}
-
-function getCurrentChat(){
-    return chats.find(c=>c.id===currentChatId);
-}
-
-function createNewChat(){
-    if(isLoading)return;
-
-    const chat={
-        id:Date.now().toString()+Math.random().toString(36).slice(2),
-        title:"New Chat",
-        messages:[],
-        createdAt:Date.now()
-    };
-
-    chats.unshift(chat);
-    currentChatId=chat.id;
-    saveChats();
-    renderHistory();
-    renderConversation();
-    promptBox.focus();
-}
-
+function loadSavedChats(){try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");return Array.isArray(d)?d:[]}catch{return []}}
+function saveChats(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(chats))}catch(e){console.error("Save error",e)}}
+function currentChat(){return chats.find(c=>c.id===currentChatId)}
+function createNewChat(){const c={id:crypto.randomUUID(),title:"New Chat",messages:[],createdAt:Date.now()};chats.unshift(c);currentChatId=c.id;saveChats();renderHistory();showWelcome();promptBox.focus()}
 function renderHistory(){
-    historyList.innerHTML="";
-
-    chats.forEach(chat=>{
-        const row=document.createElement("div");
-        row.className="history-row";
-
-        const openButton=document.createElement("button");
-        openButton.className="history-item"+(chat.id===currentChatId?" active":"");
-        openButton.textContent=chat.title;
-        openButton.title=chat.title;
-
-        openButton.addEventListener("click",()=>{
-            if(isLoading)return;
-            currentChatId=chat.id;
-            renderHistory();
-            renderConversation();
-        });
-
-        const renameButton=document.createElement("button");
-        renameButton.className="small-action";
-        renameButton.textContent="✎";
-        renameButton.title="Rename chat";
-
-        renameButton.addEventListener("click",()=>{
-            if(isLoading)return;
-            renameChatId=chat.id;
-            document.getElementById("renameInput").value=chat.title;
-            document.getElementById("renameModal").classList.add("show");
-            document.getElementById("renameInput").focus();
-        });
-
-        const deleteButton=document.createElement("button");
-        deleteButton.className="small-action delete-action";
-        deleteButton.textContent="🗑";
-        deleteButton.title="Delete chat";
-
-        deleteButton.addEventListener("click",()=>{
-            if(isLoading)return;
-            if(!confirm("Delete this conversation?"))return;
-
-            const index=chats.findIndex(c=>c.id===chat.id);
-            if(index!==-1)chats.splice(index,1);
-
-            if(currentChatId===chat.id){
-                currentChatId=chats[0]?.id||null;
-            }
-
-            if(!currentChatId){
-                createNewChat();
-            }else{
-                saveChats();
-                renderHistory();
-                renderConversation();
-            }
-        });
-
-        row.append(openButton,renameButton,deleteButton);
-        historyList.appendChild(row);
-    });
+ historyList.innerHTML="";
+ chats.forEach(chat=>{
+  const row=document.createElement("div");row.className="history-row";
+  const open=document.createElement("button");open.className="history-item"+(chat.id===currentChatId?" active":"");open.textContent=chat.title;open.title=chat.title;
+  open.onclick=()=>{currentChatId=chat.id;renderHistory();renderConversation()};
+  const rename=document.createElement("button");rename.className="small-action";rename.textContent="✎";rename.title="Rename";
+  rename.onclick=()=>{renameChatId=chat.id;$("renameInput").value=chat.title;$("renameModal").classList.add("show");$("renameInput").focus()};
+  const del=document.createElement("button");del.className="small-action";del.textContent="×";del.title="Delete";
+  del.onclick=()=>{if(!confirm("Delete this conversation?"))return;chats=chats.filter(c=>c.id!==chat.id);if(currentChatId===chat.id)currentChatId=chats[0]?.id||null;if(!currentChatId){createNewChat();return}saveChats();renderHistory();renderConversation()};
+  row.append(open,rename,del);historyList.appendChild(row);
+ });
 }
-
-function showWelcome(){
-    chatMessages.innerHTML=`
-    <div class="welcome">
-    <div class="welcome-icon">✦</div>
-    <h1>Welcome to <span>NEXORA AI</span></h1>
-    <p>Your intelligent AI assistant. Ask questions, explore ideas, learn coding, and create something amazing.</p>
-    <div class="suggestions">
-    <button class="suggestion" data-prompt="Explain artificial intelligence simply">✧ Explain AI</button>
-    <button class="suggestion" data-prompt="Write a Python program for beginners">⌘ Write Python</button>
-    <button class="suggestion" data-prompt="Give me creative website ideas">✦ Website Ideas</button>
-    </div></div>`;
+function showWelcome(){chatMessages.innerHTML=`<div class="welcome"><div class="welcome-icon">✦</div><h1>Welcome to <span>NEXORA AI</span></h1><p>Your intelligent AI assistant. Ask questions, explore ideas, learn coding, and create something amazing.</p><div class="suggestions"><button class="suggestion" data-prompt="Explain artificial intelligence simply">✧ Explain AI</button><button class="suggestion" data-prompt="Write a Python program for beginners">⌘ Write Python</button><button class="suggestion" data-prompt="Give me creative website ideas">✦ Website Ideas</button></div></div>`}
+function timeLabel(t){return new Date(t||Date.now()).toLocaleString([], {hour:"2-digit",minute:"2-digit",day:"2-digit",month:"short"})}
+function addMessage(text,role,createdAt){
+ const wrap=document.createElement("div");wrap.className="message "+(role==="user"?"user":"ai");
+ const head=document.createElement("div");head.className="message-head";const who=document.createElement("span");who.textContent=role==="user"?"YOU":"NEXORA AI";const time=document.createElement("span");time.textContent=timeLabel(createdAt);head.append(who,time);
+ const content=document.createElement("div");content.className="message-content";content.textContent=text;wrap.append(head,content);
+ if(role!=="user"){const tools=document.createElement("div");tools.className="message-tools";
+  const copy=document.createElement("button");copy.className="message-tool";copy.textContent="⧉ Copy";copy.onclick=async()=>{try{await navigator.clipboard.writeText(text);copy.textContent="✓ Copied";setTimeout(()=>copy.textContent="⧉ Copy",1400)}catch{alert("Copy is not available. Please select and copy the text.")}};
+  const listen=document.createElement("button");listen.className="message-tool";listen.textContent="🔊 Listen";listen.onclick=()=>speakText(text);tools.append(copy,listen);wrap.appendChild(tools)}
+ chatMessages.appendChild(wrap);chatMessages.scrollTop=chatMessages.scrollHeight;
 }
-
-function addMessage(text,role,time=Date.now()){
-    const wrapper=document.createElement("div");
-    wrapper.className="message "+(role==="user"?"user":"ai");
-
-    const label=document.createElement("div");
-    label.className="message-label";
-    label.textContent=role==="user"?"YOU":"NEXORA AI";
-
-    const content=document.createElement("div");
-    content.className="message-content";
-    content.textContent=text;
-
-    const tools=document.createElement("div");
-    tools.className="message-tools";
-
-    const timeLabel=document.createElement("span");
-    timeLabel.textContent=new Date(time).toLocaleTimeString([],{
-        hour:"2-digit",minute:"2-digit"
-    });
-
-    const copyButton=document.createElement("button");
-    copyButton.textContent="Copy";
-    copyButton.addEventListener("click",async()=>{
-        try{
-            await navigator.clipboard.writeText(text);
-            copyButton.textContent="Copied!";
-            setTimeout(()=>copyButton.textContent="Copy",1500);
-        }catch{
-            alert("Copy is unavailable in this browser.");
-        }
-    });
-
-    tools.append(timeLabel,copyButton);
-
-    if(role!=="user"){
-        const speakButton=document.createElement("button");
-        speakButton.textContent="🔊 Listen";
-        speakButton.addEventListener("click",()=>{
-            speakText(text);
-        });
-        tools.appendChild(speakButton);
-    }
-
-    wrapper.append(label,content,tools);
-    chatMessages.appendChild(wrapper);
-    chatMessages.scrollTop=chatMessages.scrollHeight;
-}
-
-function renderConversation(){
-    chatMessages.innerHTML="";
-    const chat=getCurrentChat();
-
-    if(!chat||chat.messages.length===0){
-        showWelcome();
-        return;
-    }
-
-    chat.messages.forEach(m=>addMessage(m.text,m.role,m.time));
-}
-
-function showTyping(){
-    const el=document.createElement("div");
-    el.className="typing";
-    el.id="typingIndicator";
-    el.textContent="NEXORA AI is thinking...";
-    chatMessages.appendChild(el);
-    chatMessages.scrollTop=chatMessages.scrollHeight;
-}
-
-function removeTyping(){
-    document.getElementById("typingIndicator")?.remove();
-}
-
+function renderConversation(){chatMessages.innerHTML="";const c=currentChat();if(!c||!c.messages.length){showWelcome();return}c.messages.forEach(m=>addMessage(m.text,m.role,m.createdAt))}
+function showTyping(){const e=document.createElement("div");e.className="typing";e.id="typingIndicator";e.textContent="NEXORA AI is thinking...";chatMessages.appendChild(e);chatMessages.scrollTop=chatMessages.scrollHeight}
+function removeTyping(){$("typingIndicator")?.remove()}
 async function sendMessage(message){
-    if(isLoading||!message.trim())return;
-    if(!currentChatId)createNewChat();
-
-    const chat=getCurrentChat();
-    if(!chat)return;
-
-    const history=chat.messages.map(m=>({
-        role:m.role==="user"?"user":"model",
-        text:m.text
-    }));
-
-    chat.messages.push({
-        role:"user",
-        text:message,
-        time:Date.now()
-    });
-
-    if(chat.title==="New Chat"){
-        chat.title=message.slice(0,35)+(message.length>35?"...":"");
-    }
-
-    saveChats();
-    renderHistory();
-
-    if(chatMessages.querySelector(".welcome")){
-        chatMessages.innerHTML="";
-    }
-
-    addMessage(message,"user");
-    showTyping();
-
-    isLoading=true;
-    sendButton.disabled=true;
-    promptBox.disabled=true;
-    voiceButton.disabled=true;
-    promptBox.value="";
-
-    try{
-        const response=await fetch(API_URL,{
-            method:"POST",
-            headers:{"Content-Type":"application/json"},
-            body:JSON.stringify({message,history})
-        });
-
-        const data=await response.json();
-
-        if(!response.ok){
-            throw new Error(data.error||"AI response failed");
-        }
-
-        const reply=data.reply||"No response received.";
-
-        chat.messages.push({
-            role:"model",
-            text:reply,
-            time:Date.now()
-        });
-
-        removeTyping();
-        addMessage(reply,"model");
-        saveChats();
-        renderHistory();
-
-    }catch(error){
-        removeTyping();
-        addMessage("Connection error: "+error.message+"\nPlease try again.","model");
-        console.error(error);
-
-    }finally{
-        isLoading=false;
-        sendButton.disabled=false;
-        promptBox.disabled=false;
-        voiceButton.disabled=false;
-        promptBox.focus();
-    }
+ if(isLoading||!message.trim())return;if(!currentChatId)createNewChat();const chat=currentChat();if(!chat)return;
+ const history=chat.messages.map(m=>({role:m.role==="user"?"user":"model",text:m.text}));
+ const stamp=Date.now();chat.messages.push({role:"user",text:message,createdAt:stamp});
+ if(chat.title==="New Chat")chat.title=message.slice(0,35)+(message.length>35?"...":"");
+ saveChats();renderHistory();if(chatMessages.querySelector(".welcome"))chatMessages.innerHTML="";addMessage(message,"user",stamp);showTyping();
+ isLoading=true;sendButton.disabled=true;promptBox.disabled=true;voiceButton.disabled=true;promptBox.value="";
+ try{
+  const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,history})});
+  let data;try{data=await response.json()}catch{throw new Error("Server returned an invalid response")}
+  if(!response.ok)throw new Error(data.error||"AI response failed");
+  const reply=data.reply||"No response received.";chat.messages.push({role:"model",text:reply,createdAt:Date.now()});removeTyping();addMessage(reply,"model",Date.now());saveChats();renderHistory();
+ }catch(error){removeTyping();addMessage("Connection error: "+error.message+"\nPlease check your internet or try again.","model",Date.now());console.error(error)}
+ finally{isLoading=false;sendButton.disabled=false;promptBox.disabled=false;voiceButton.disabled=false;promptBox.focus()}
 }
+chatForm.addEventListener("submit",e=>{e.preventDefault();sendMessage(promptBox.value.trim())});
+$("newChatButton").addEventListener("click",createNewChat);
+document.addEventListener("click",e=>{const s=e.target.closest("[data-prompt]");if(s&&!isLoading)sendMessage(s.dataset.prompt)});
+$("cancelRename").onclick=()=>$("renameModal").classList.remove("show");
+$("saveRename").onclick=()=>{const c=chats.find(x=>x.id===renameChatId),name=$("renameInput").value.trim();if(c&&name){c.title=name;saveChats();renderHistory()}$("renameModal").classList.remove("show")};
+$("renameInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("saveRename").click()});
 
-chatForm.addEventListener("submit",e=>{
-    e.preventDefault();
-    sendMessage(promptBox.value.trim());
-});
-
-document.getElementById("newChatButton").addEventListener("click",createNewChat);
-
-document.addEventListener("click",e=>{
-    const suggestion=e.target.closest("[data-prompt]");
-    if(suggestion&&!isLoading){
-        sendMessage(suggestion.dataset.prompt);
-    }
-});
-
-document.getElementById("cancelRename").addEventListener("click",()=>{
-    document.getElementById("renameModal").classList.remove("show");
-});
-
-document.getElementById("saveRename").addEventListener("click",()=>{
-    const chat=chats.find(c=>c.id===renameChatId);
-    const name=document.getElementById("renameInput").value.trim();
-
-    if(chat&&name){
-        chat.title=name;
-        saveChats();
-        renderHistory();
-    }
-
-    document.getElementById("renameModal").classList.remove("show");
-});
-
-document.getElementById("renameInput").addEventListener("keydown",e=>{
-    if(e.key==="Enter"){
-        document.getElementById("saveRename").click();
-    }
-});
-
-/* DARK / LIGHT THEME */
-
-function applyTheme(theme){
-    document.body.classList.toggle("light",theme==="light");
-    document.getElementById("themeButton").textContent=
-        theme==="light"?"🌙 Dark":"☀️ Light";
-    localStorage.setItem(THEME_KEY,theme);
+function setupVoice(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){voiceButton.title="Voice recognition unsupported";voiceButton.onclick=()=>alert("Voice input is not supported in this browser. Try updated Google Chrome or Microsoft Edge.");return}
+ recognition=new SR();recognition.lang="hi-IN";recognition.continuous=false;recognition.interimResults=true;
+ recognition.onstart=()=>{isListening=true;voiceButton.classList.add("listening");voiceButton.textContent="⏹️";voiceButton.title="Stop listening"};
+ recognition.onresult=e=>{let finalText="",interim="";for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)finalText+=e.results[i][0].transcript;else interim+=e.results[i][0].transcript}if(finalText)promptBox.value=(promptBox.value?promptBox.value+" ":"")+finalText;else if(interim)promptBox.placeholder=interim;promptBox.focus()};
+ recognition.onerror=e=>{console.warn("Microphone error:",e.error);const messages={"not-allowed":"Microphone permission allow karo in Chrome site settings.","no-speech":"Awaaz detect nahi hui. Dobara try karo.","network":"Voice service ke liye internet connection check karo.","audio-capture":"Microphone device detect nahi hua.","service-not-allowed":"Browser voice service unavailable hai."};if(e.error!=="aborted")alert(messages[e.error]||"Voice input error: "+e.error)};
+ recognition.onend=()=>{isListening=false;voiceButton.classList.remove("listening");voiceButton.textContent="🎙️";voiceButton.title="Hindi voice input";promptBox.placeholder="Ask NEXORA anything..."};
+ voiceButton.onclick=()=>{if(isListening){recognition.stop();return}try{recognition.start()}catch(err){console.warn(err)}};
 }
+function speakText(text){if(!("speechSynthesis"in window)){alert("Text-to-speech is not supported in this browser.");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=/[\u0900-\u097F]/.test(text)?"hi-IN":"en-IN";u.rate=1;speechSynthesis.speak(u)}
+setupVoice();
 
-applyTheme(localStorage.getItem(THEME_KEY)||"dark");
-
-document.getElementById("themeButton").addEventListener("click",()=>{
-    const next=document.body.classList.contains("light")?"dark":"light";
-    applyTheme(next);
-});
-
-/* TXT EXPORT */
-
-function exportText(){
-    const chat=getCurrentChat();
-
-    if(!chat||!chat.messages.length){
-        alert("There are no messages to export.");
-        return;
-    }
-
-    const content=[
-        "NEXORA AI",
-        "Conversation: "+chat.title,
-        "Exported: "+new Date().toLocaleString(),
-        "",
-        ...chat.messages.map(m=>
-            (m.role==="user"?"YOU":"NEXORA AI")+
-            "\n"+m.text+"\n"
-        )
-    ].join("\n");
-
-    const blob=new Blob([content],{type:"text/plain;charset=utf-8"});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement("a");
-    a.href=url;
-    a.download=(chat.title||"nexora-chat").replace(/[^a-z0-9-_]/gi,"_")+".txt";
-    a.click();
-    URL.revokeObjectURL(url);
-}
-
-document.getElementById("exportTxtButton").addEventListener("click",exportText);
-
-/* PDF EXPORT: browser print dialog */
-
-document.getElementById("exportPdfButton").addEventListener("click",()=>{
-    const chat=getCurrentChat();
-
-    if(!chat||!chat.messages.length){
-        alert("There are no messages to export.");
-        return;
-    }
-
-    const printWindow=window.open("","_blank");
-
-    if(!printWindow){
-        alert("Please allow pop-ups to export PDF.");
-        return;
-    }
-
-    const safeTitle=escapeHTML(chat.title);
-
-    const messageHTML=chat.messages.map(m=>`
-        <section class="message">
-        <strong>${m.role==="user"?"YOU":"NEXORA AI"}</strong>
-        <p>${escapeHTML(m.text).replace(/\n/g,"<br>")}</p>
-        </section>
-    `).join("");
-
-    printWindow.document.write(`
-    <!DOCTYPE html>
-    <html>
-    <head>
-    <title>${safeTitle} - NEXORA AI</title>
-    <style>
-    body{font-family:Arial,sans-serif;padding:35px;color:#222}
-    h1{color:#6655cc}
-    .message{margin:20px 0;padding:15px;border:1px solid #ddd;border-radius:10px}
-    p{white-space:normal;line-height:1.6;overflow-wrap:anywhere}
-    </style>
-    </head>
-    <body>
-    <h1>NEXORA AI</h1>
-    <h2>${safeTitle}</h2>
-    <p>Exported: ${new Date().toLocaleString()}</p>
-    ${messageHTML}
-    <script>
-    window.onload=()=>window.print();
-    <\/script>
-    </body>
-    </html>
-    `);
-
-    printWindow.document.close();
-});
-
-function escapeHTML(value){
-    return String(value).replace(/[&<>"']/g,char=>({
-        "&":"&amp;",
-        "<":"&lt;",
-        ">":"&gt;",
-        '"':"&quot;",
-        "'":"&#39;"
-    })[char]);
-}
-
-/* VOICE ASSISTANT */
-
-function speakText(text){
-    if(!("speechSynthesis" in window)){
-        alert("Text-to-speech is not supported in this browser.");
-        return;
-    }
-
-    window.speechSynthesis.cancel();
-
-    const utterance=new SpeechSynthesisUtterance(text);
-    utterance.lang="en-US";
-    utterance.rate=1;
-    window.speechSynthesis.speak(utterance);
-}
-
-const SpeechRecognition=
-    window.SpeechRecognition||window.webkitSpeechRecognition;
-
-if(SpeechRecognition){
-    recognition=new SpeechRecognition();
-    recognition.lang="en-US";
-    recognition.continuous=false;
-    recognition.interimResults=false;
-
-    recognition.onstart=()=>{
-        isListening=true;
-        voiceButton.classList.add("listening");
-        voiceButton.textContent="⏹";
-        voiceStatus.textContent="Listening... Speak now.";
-    };
-
-    recognition.onresult=e=>{
-        const transcript=e.results[0][0].transcript;
-        promptBox.value=transcript;
-        voiceStatus.textContent="Voice captured. Sending...";
-        sendMessage(transcript);
-    };
-
-    recognition.onerror=e=>{
-        voiceStatus.textContent="Voice error: "+e.error;
-    };
-
-    recognition.onend=()=>{
-        isListening=false;
-        voiceButton.classList.remove("listening");
-        voiceButton.textContent="🎤";
-    };
-
-    voiceButton.addEventListener("click",()=>{
-        if(isLoading)return;
-
-        if(isListening){
-            recognition.stop();
-        }else{
-            try{
-                recognition.start();
-            }catch(error){
-                voiceStatus.textContent="Could not start microphone.";
-            }
-        }
-    });
-
-}else{
-    voiceButton.disabled=true;
-    voiceButton.title="Voice recognition is not supported in this browser";
-    voiceStatus.textContent="Voice input is not supported in this browser.";
-}
-
-/* PROFILE DASHBOARD */
-
+$("themeButton").onclick=()=>{document.body.classList.toggle("light");const light=document.body.classList.contains("light");localStorage.setItem("nexora_theme",light?"light":"dark");$("themeButton").textContent=light?"🌙 Dark":"☀️ Light"};
+if(localStorage.getItem("nexora_theme")==="light"){document.body.classList.add("light");$("themeButton").textContent="🌙 Dark"}
+$("exportButton").onclick=()=>{
+ const c=currentChat();if(!c||!c.messages.length){alert("There is no chat to export yet.");return}
+ const lines=[`NEXORA AI — ${c.title}`,`Exported: ${new Date().toLocaleString()}`,"",...c.messages.map(m=>`${m.role==="user"?"YOU":"NEXORA AI"} (${timeLabel(m.createdAt)}):\n${m.text}\n`)];
+ const blob=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=(c.title.replace(/[^\w\- ]/g,"").trim()||"nexora-chat")+".txt";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+};
 function updateProfile(){
-    const name=currentUser?.displayName||"Guest User";
-    const email=currentUser?.email||"Not signed in";
-    const photo=currentUser?.photoURL;
-
-    document.getElementById("profileName").textContent=name;
-    document.getElementById("profileEmail").textContent=email;
-
-    const avatar=document.getElementById("profileAvatar");
-
-    if(photo){
-        avatar.innerHTML="";
-        const img=document.createElement("img");
-        img.src=photo;
-        img.alt="Profile photo";
-        avatar.appendChild(img);
-    }else{
-        avatar.textContent=name.charAt(0).toUpperCase()||"N";
-    }
-
-    document.getElementById("totalChats").textContent=chats.length;
-
-    const totalMessages=chats.reduce(
-        (total,chat)=>total+(chat.messages?.length||0),0
-    );
-
-    document.getElementById("totalMessages").textContent=totalMessages;
+ $("profileName").textContent=signedInUser?.displayName||"Guest User";$("profileEmail").textContent=signedInUser?.email||"Not signed in";
+ const avatar=$("profileAvatar");if(signedInUser?.photoURL){avatar.className="";avatar.innerHTML="";const img=document.createElement("img");img.src=signedInUser.photoURL;img.alt="Profile photo";img.style.cssText="width:48px;height:48px;border-radius:50%;object-fit:cover";avatar.appendChild(img)}else{avatar.className="profile-avatar";avatar.textContent="👤"}
+ const count=chats.reduce((n,c)=>n+c.messages.length,0);$("profileStats").innerHTML=`Chats: ${chats.length}<br>Messages: ${count}<br><small>Chat counts are stored in this browser.</small>`;
 }
-
-document.getElementById("profileButton").addEventListener("click",()=>{
-    updateProfile();
-    document.getElementById("profileModal").classList.add("show");
-});
-
-document.getElementById("closeProfile").addEventListener("click",()=>{
-    document.getElementById("profileModal").classList.remove("show");
-});
-
-/* MODAL BACKDROP CLOSE */
-
-document.querySelectorAll(".modal-backdrop").forEach(modal=>{
-    modal.addEventListener("click",e=>{
-        if(e.target===modal){
-            modal.classList.remove("show");
-        }
-    });
-});
-
-/* INITIALIZE */
-
-if(!currentChatId){
-    createNewChat();
-}else{
-    renderHistory();
-    renderConversation();
-}
+$("profileButton").onclick=()=>{updateProfile();$("profileModal").classList.add("show")};$("closeProfile").onclick=()=>$("profileModal").classList.remove("show");
+if(!currentChatId)createNewChat();else{renderHistory();renderConversation()}
 </script>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import {
-    getAuth,
-    GoogleAuthProvider,
-    signInWithPopup,
-    signOut,
-    onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-
+import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 const firebaseConfig={
-    apiKey:"AIzaSyAE3eeA51ySkHN7IOu2lNKfWAYj4pdJ6HQ",
-    authDomain:"nexora-ai-9aa44.firebaseapp.com",
-    projectId:"nexora-ai-9aa44",
-    storageBucket:"nexora-ai-9aa44.firebasestorage.app",
-    messagingSenderId:"206880281582",
-    appId:"1:206880281582:web:f15a6f1724d2c3b25d34ff",
-    measurementId:"G-J7N84Y56HT"
+ apiKey:"AIzaSyAE3eeA51ySkHN7IOu2lNKfWAYj4pdJ6HQ",
+ authDomain:"nexora-ai-9aa44.firebaseapp.com",
+ projectId:"nexora-ai-9aa44",
+ storageBucket:"nexora-ai-9aa44.firebasestorage.app",
+ messagingSenderId:"206880281582",
+ appId:"1:206880281582:web:f15a6f1724d2c3b25d34ff",
+ measurementId:"G-J7N84Y56HT"
 };
-
 try{
-    const app=initializeApp(firebaseConfig);
-    const auth=getAuth(app);
-    const provider=new GoogleAuthProvider();
-    const loginButton=document.getElementById("googleLoginButton");
-
-    loginButton.addEventListener("click",async()=>{
-        loginButton.disabled=true;
-
-        try{
-            if(auth.currentUser){
-                await signOut(auth);
-            }else{
-                await signInWithPopup(auth,provider);
-            }
-
-        }catch(error){
-            alert("Google login failed: "+error.message);
-            console.error(error);
-
-        }finally{
-            loginButton.disabled=false;
-        }
-    });
-
-    onAuthStateChanged(auth,user=>{
-        window.nexoraCurrentUser=user;
-
-        loginButton.textContent=user
-            ?"Sign out · "+(user.displayName||user.email)
-            :"🌐 Continue with Google";
-
-        const profileName=document.getElementById("profileName");
-        const profileEmail=document.getElementById("profileEmail");
-        const profileAvatar=document.getElementById("profileAvatar");
-
-        profileName.textContent=user?.displayName||"Guest User";
-        profileEmail.textContent=user?.email||"Not signed in";
-
-        if(user?.photoURL){
-            profileAvatar.innerHTML="";
-            const img=document.createElement("img");
-            img.src=user.photoURL;
-            img.alt="Profile photo";
-            profileAvatar.appendChild(img);
-        }else{
-            profileAvatar.textContent=(user?.displayName||"N").charAt(0).toUpperCase();
-        }
-    });
-
-}catch(error){
-    console.error("Firebase initialization failed",error);
-    document.getElementById("googleLoginButton").textContent="Google Login unavailable";
-}
+ const app=initializeApp(firebaseConfig),auth=getAuth(app),provider=new GoogleAuthProvider(),button=document.getElementById("googleLoginButton");
+ button.addEventListener("click",async()=>{button.disabled=true;try{if(auth.currentUser)await signOut(auth);else await signInWithPopup(auth,provider)}catch(e){alert("Google login failed: "+e.message);console.error(e)}finally{button.disabled=false}});
+ onAuthStateChanged(auth,user=>{signedInUser=user;button.textContent=user?"Sign out · "+(user.displayName||user.email):"🌐 Continue with Google";updateProfile()});
+}catch(e){console.error("Firebase initialization failed",e);document.getElementById("googleLoginButton").textContent="Google Login unavailable"}
 </script>
-
 </body>
 </html>
-
-
-
-
