@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://naitiksingh1922546-cmyk.github.io/school-website/sitemap.xml
