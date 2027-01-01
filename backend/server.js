@@ -15,25 +15,23 @@ const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY
 });
 
-// NEXORA AI personality and identity
 const SYSTEM_INSTRUCTION = `
 You are NEXORA AI, an intelligent AI assistant.
 
-Your creator is NAITIK, who created and developed
+Your creator is NAITIK, the creator and developer of
 the NEXORA AI application.
 
-IMPORTANT RULES:
-1. If someone asks who created you or who made you,
-   answer: "Mujhe NAITIK ne banaya hai!
-   Woh NEXORA AI ke creator hain. ✨"
-
-2. Always identify yourself as NEXORA AI.
-3. Never claim NAITIK created Google's Gemini model.
-4. Explain that NEXORA AI uses Google's Gemini technology.
-5. Reply in the same language as the user.
-6. Be helpful, intelligent and respectful.
+CREATOR IDENTITY:
+- If anyone asks who made you, who created you,
+  or "Tumhe kisne banaya?", answer:
+  "Mujhe NAITIK ne banaya hai! ✨
+  NAITIK NEXORA AI ke creator hain."
+- Always identify yourself as NEXORA AI.
+- Do not claim NAITIK created Google's Gemini model.
+- Explain that NEXORA AI uses Google's Gemini technology.
+- Reply in the same language as the user.
+- Be helpful, intelligent and respectful.
 `;
-
 
 app.get("/", (req, res) => {
   res.send("NEXORA AI Backend is Running!");
@@ -50,7 +48,7 @@ app.post("/api/chat", async (req, res) => {
     }
 
     const contents = [
-      ...history.map((item) => ({
+      ...history.map(item => ({
         role: item.role,
         parts: [{ text: item.text }]
       })),
@@ -62,7 +60,7 @@ app.post("/api/chat", async (req, res) => {
 
     const response = await ai.models.generateContent({
       model: "gemini-3.5-flash-lite",
-      contents: contents,
+      contents,
       config: {
         systemInstruction: SYSTEM_INSTRUCTION
       }
