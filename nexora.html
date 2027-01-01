@@ -29,6 +29,8 @@
 --text:#f4f4ff;
 --muted:#9294aa;
 --accent:#8b7cff;
+--panel:#171722;
+--input:rgba(255,255,255,.05);
 }
 
 body{
@@ -39,6 +41,21 @@ radial-gradient(ellipse at 100% 100%,#142b45 0%,transparent 38%),
 var(--bg);
 color:var(--text);
 min-height:100vh;
+transition:background .25s,color .25s;
+}
+
+body.light{
+--bg:#eef0fa;
+--glass:rgba(255,255,255,.72);
+--border:rgba(30,35,65,.13);
+--text:#20213a;
+--muted:#686b83;
+--panel:#fff;
+--input:rgba(30,35,65,.05);
+background:
+radial-gradient(ellipse at 10% 0%,#dcd5ff 0%,transparent 38%),
+radial-gradient(ellipse at 100% 100%,#d2e9ff 0%,transparent 38%),
+var(--bg);
 }
 
 button,input{font:inherit}
@@ -63,7 +80,6 @@ display:flex;
 flex-direction:column;
 }
 
-/* NEXORA LOGO */
 .logo{
 display:flex;
 align-items:center;
@@ -84,7 +100,7 @@ flex-shrink:0;
 
 .logo span{color:var(--accent)}
 
-.new-chat,.login-btn{
+.new-chat,.login-btn,.tool-button{
 width:100%;
 padding:13px;
 border-radius:14px;
@@ -95,9 +111,10 @@ font-weight:600;
 margin-bottom:10px;
 }
 
-.login-btn{
-background:#ffffff10;
+.login-btn,.tool-button{
+background:var(--input);
 border:1px solid var(--border);
+color:var(--text);
 font-size:13px;
 }
 
@@ -128,7 +145,7 @@ padding:11px;
 text-align:left;
 border-radius:12px;
 background:transparent;
-color:#ddd;
+color:var(--text);
 font-size:13px;
 overflow:hidden;
 white-space:nowrap;
@@ -136,19 +153,19 @@ text-overflow:ellipsis;
 border:0;
 }
 
-.history-item:hover{background:#ffffff10}
-.history-item.active{background:#7666ff30;color:white}
+.history-item:hover{background:var(--input)}
+.history-item.active{background:#7666ff30}
 
 .small-action{
 background:transparent;
-color:#b7b7c9;
+color:var(--muted);
 border:0;
 border-radius:9px;
 padding:8px;
 font-size:14px;
 }
 
-.small-action:hover{background:#ffffff12}
+.small-action:hover{background:var(--input)}
 .delete-action{color:#ff8585}
 
 .sidebar-footer{
@@ -165,22 +182,29 @@ min-width:0;
 display:flex;
 flex-direction:column;
 border:1px solid var(--border);
-background:#ffffff04;
+background:var(--glass);
 backdrop-filter:blur(20px);
 border-radius:24px;
 overflow:hidden;
 }
 
 .topbar{
-padding:20px 25px;
+padding:17px 22px;
 border-bottom:1px solid var(--border);
 display:flex;
 justify-content:space-between;
 align-items:center;
 gap:12px;
+flex-wrap:wrap;
 }
 
 .topbar h2{font-size:16px;font-weight:650}
+
+.topbar-actions{
+display:flex;
+align-items:center;
+gap:12px;
+}
 
 .status{
 font-size:12px;
@@ -197,6 +221,17 @@ border-radius:50%;
 background:#83e8b0;
 box-shadow:0 0 9px #83e8b0;
 }
+
+.icon-button{
+padding:9px 12px;
+border:1px solid var(--border);
+border-radius:11px;
+background:var(--input);
+color:var(--text);
+font-size:13px;
+}
+
+.icon-button:hover{border-color:var(--accent)}
 
 .chat-messages{
 flex:1;
@@ -225,6 +260,7 @@ place-items:center;
 font-size:30px;
 background:linear-gradient(135deg,#7565ff,#b09bff);
 box-shadow:0 0 40px #7666ff40;
+color:white;
 }
 
 .welcome h1{
@@ -258,7 +294,7 @@ padding:11px 14px;
 border-radius:13px;
 border:1px solid var(--border);
 background:var(--glass);
-color:#ddd;
+color:var(--text);
 font-size:12px;
 }
 
@@ -294,14 +330,33 @@ white-space:pre-wrap;
 
 .user .message-content{
 background:linear-gradient(135deg,#7061e9,#8b7cff);
+color:white;
 border-bottom-right-radius:5px;
 }
 
 .ai .message-content{
-background:#ffffff08;
+background:var(--input);
 border:1px solid var(--border);
 border-bottom-left-radius:5px;
 }
+
+.message-tools{
+display:flex;
+gap:8px;
+align-items:center;
+font-size:10px;
+color:var(--muted);
+}
+
+.message-tools button{
+border:0;
+background:transparent;
+color:var(--muted);
+font-size:11px;
+padding:3px 5px;
+}
+
+.message-tools button:hover{color:var(--accent)}
 
 .typing{
 color:var(--muted);
@@ -319,7 +374,7 @@ display:flex;
 gap:10px;
 padding:8px;
 border-radius:17px;
-background:#ffffff08;
+background:var(--input);
 border:1px solid var(--border);
 }
 
@@ -332,10 +387,10 @@ padding:12px;
 background:transparent;
 border:0;
 outline:0;
-color:white;
+color:var(--text);
 }
 
-.prompt-box::placeholder{color:#77798d}
+.prompt-box::placeholder{color:var(--muted)}
 
 .send-button{
 padding:0 20px;
@@ -351,11 +406,33 @@ opacity:.5;
 cursor:not-allowed;
 }
 
+.voice-button{
+padding:0 14px;
+border:1px solid var(--border);
+border-radius:12px;
+background:var(--input);
+color:var(--text);
+}
+
+.voice-button.listening{
+background:#e84c6a;
+color:white;
+border-color:#e84c6a;
+}
+
+.voice-status{
+min-height:16px;
+text-align:center;
+color:var(--muted);
+font-size:11px;
+margin-top:7px;
+}
+
 .input-note{
 text-align:center;
-color:#77798d;
+color:var(--muted);
 font-size:10px;
-margin-top:11px;
+margin-top:8px;
 }
 
 .modal-backdrop{
@@ -372,11 +449,15 @@ backdrop-filter:blur(8px);
 .modal-backdrop.show{display:grid}
 
 .modal{
-width:min(400px,100%);
-padding:22px;
+width:min(430px,100%);
+max-height:85vh;
+overflow-y:auto;
+padding:24px;
 border-radius:20px;
-background:#171722;
+background:var(--panel);
+color:var(--text);
 border:1px solid var(--border);
+box-shadow:0 20px 70px #0005;
 }
 
 .modal h3{margin-bottom:15px}
@@ -385,8 +466,8 @@ border:1px solid var(--border);
 width:100%;
 padding:12px;
 border-radius:10px;
-background:#ffffff10;
-color:white;
+background:var(--input);
+color:var(--text);
 border:1px solid var(--border);
 outline:none;
 }
@@ -402,13 +483,72 @@ flex:1;
 padding:11px;
 border-radius:10px;
 border:1px solid var(--border);
-color:white;
-background:#ffffff10;
+color:var(--text);
+background:var(--input);
 }
 
 .modal-actions .primary{
 background:#7666ff;
 border:0;
+color:white;
+}
+
+.profile-avatar{
+width:70px;
+height:70px;
+border-radius:50%;
+display:grid;
+place-items:center;
+margin:0 auto 14px;
+background:linear-gradient(135deg,#7666ff,#a18aff);
+color:white;
+font-size:27px;
+font-weight:700;
+overflow:hidden;
+}
+
+.profile-avatar img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.profile-name{
+text-align:center;
+font-size:19px;
+font-weight:700;
+}
+
+.profile-email{
+text-align:center;
+font-size:12px;
+color:var(--muted);
+margin:6px 0 20px;
+overflow-wrap:anywhere;
+}
+
+.stats-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.stat-card{
+padding:15px;
+border:1px solid var(--border);
+border-radius:13px;
+background:var(--input);
+}
+
+.stat-card strong{
+display:block;
+font-size:23px;
+color:var(--accent);
+}
+
+.stat-card span{
+font-size:11px;
+color:var(--muted);
 }
 
 @media(max-width:700px){
@@ -429,12 +569,9 @@ font-size:20px;
 margin-bottom:12px;
 }
 
-.logo img{
-width:45px;
-height:45px;
-}
+.logo img{width:45px;height:45px}
 
-.new-chat,.login-btn{
+.new-chat,.login-btn,.tool-button{
 padding:11px;
 margin-bottom:7px;
 }
@@ -455,12 +592,16 @@ min-height:68vh;
 border-radius:18px;
 }
 
-.topbar{padding:15px}
+.topbar{padding:13px}
+.topbar-actions{gap:7px}
+.status{font-size:10px}
+.icon-button{padding:8px;font-size:11px}
 .chat-messages{padding:16px 12px}
 .input-area{padding:12px}
 .message{max-width:95%}
 .welcome h1{font-size:29px}
-.send-button{padding:0 15px}
+.send-button{padding:0 13px}
+.voice-button{padding:0 11px}
 }
 </style>
 </head>
@@ -477,6 +618,7 @@ NEXORA <span>AI</span>
 
 <button class="new-chat" id="newChatButton">＋ New Chat</button>
 <button class="login-btn" id="googleLoginButton">🌐 Continue with Google</button>
+<button class="tool-button" id="profileButton">👤 Profile Dashboard</button>
 
 <div class="section-title">CHAT HISTORY</div>
 <div class="history-list" id="historyList"></div>
@@ -492,9 +634,14 @@ Conversations are saved in this browser.
 
 <header class="topbar">
 <h2>NEXORA AI</h2>
+<div class="topbar-actions">
 <div class="status">
 <span class="status-dot"></span>
 AI Online
+</div>
+<button class="icon-button" id="themeButton">☀️ Light</button>
+<button class="icon-button" id="exportTxtButton">TXT ↓</button>
+<button class="icon-button" id="exportPdfButton">PDF ↓</button>
 </div>
 </header>
 
@@ -514,8 +661,10 @@ AI Online
 <div class="input-area">
 <form class="chat-form" id="chatForm">
 <input class="prompt-box" id="promptBox" placeholder="Ask NEXORA anything..." autocomplete="off" required>
+<button class="voice-button" id="voiceButton" type="button" title="Voice input">🎤</button>
 <button class="send-button" id="sendButton" type="submit">Send ↗</button>
 </form>
+<div class="voice-status" id="voiceStatus"></div>
 <div class="input-note">AI can make mistakes. Verify important information.</div>
 </div>
 
@@ -533,25 +682,53 @@ AI Online
 </div>
 </div>
 
+<div class="modal-backdrop" id="profileModal">
+<div class="modal">
+<h3 style="text-align:center">✦ Profile Dashboard</h3>
+<div class="profile-avatar" id="profileAvatar">N</div>
+<div class="profile-name" id="profileName">Guest User</div>
+<div class="profile-email" id="profileEmail">Not signed in</div>
+<div class="stats-grid">
+<div class="stat-card">
+<strong id="totalChats">0</strong>
+<span>Total conversations</span>
+</div>
+<div class="stat-card">
+<strong id="totalMessages">0</strong>
+<span>Total messages</span>
+</div>
+</div>
+<div class="modal-actions">
+<button id="closeProfile">Close</button>
+</div>
+</div>
+</div>
+
 <script>
 const API_URL = "https://nexora-ai-backend-q9di.onrender.com/api/chat";
 const STORAGE_KEY = "nexora_private_chats_v1";
+const THEME_KEY = "nexora_theme_v1";
 
 const chats = loadSavedChats();
 let currentChatId = chats[0]?.id || null;
 let isLoading = false;
 let renameChatId = null;
+let currentUser = null;
+let recognition = null;
+let isListening = false;
 
 const chatMessages = document.getElementById("chatMessages");
 const promptBox = document.getElementById("promptBox");
 const chatForm = document.getElementById("chatForm");
 const sendButton = document.getElementById("sendButton");
 const historyList = document.getElementById("historyList");
+const voiceButton = document.getElementById("voiceButton");
+const voiceStatus = document.getElementById("voiceStatus");
 
 function loadSavedChats(){
     try{
-        const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-        return Array.isArray(data) ? data : [];
+        const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+        return Array.isArray(data)?data:[];
     }catch{
         return [];
     }
@@ -559,14 +736,14 @@ function loadSavedChats(){
 
 function saveChats(){
     try{
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(chats));
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(chats));
     }catch(error){
         console.error("Save error",error);
     }
 }
 
 function getCurrentChat(){
-    return chats.find(c => c.id === currentChatId);
+    return chats.find(c=>c.id===currentChatId);
 }
 
 function createNewChat(){
@@ -662,7 +839,7 @@ function showWelcome(){
     </div></div>`;
 }
 
-function addMessage(text,role){
+function addMessage(text,role,time=Date.now()){
     const wrapper=document.createElement("div");
     wrapper.className="message "+(role==="user"?"user":"ai");
 
@@ -674,7 +851,38 @@ function addMessage(text,role){
     content.className="message-content";
     content.textContent=text;
 
-    wrapper.append(label,content);
+    const tools=document.createElement("div");
+    tools.className="message-tools";
+
+    const timeLabel=document.createElement("span");
+    timeLabel.textContent=new Date(time).toLocaleTimeString([],{
+        hour:"2-digit",minute:"2-digit"
+    });
+
+    const copyButton=document.createElement("button");
+    copyButton.textContent="Copy";
+    copyButton.addEventListener("click",async()=>{
+        try{
+            await navigator.clipboard.writeText(text);
+            copyButton.textContent="Copied!";
+            setTimeout(()=>copyButton.textContent="Copy",1500);
+        }catch{
+            alert("Copy is unavailable in this browser.");
+        }
+    });
+
+    tools.append(timeLabel,copyButton);
+
+    if(role!=="user"){
+        const speakButton=document.createElement("button");
+        speakButton.textContent="🔊 Listen";
+        speakButton.addEventListener("click",()=>{
+            speakText(text);
+        });
+        tools.appendChild(speakButton);
+    }
+
+    wrapper.append(label,content,tools);
     chatMessages.appendChild(wrapper);
     chatMessages.scrollTop=chatMessages.scrollHeight;
 }
@@ -688,7 +896,7 @@ function renderConversation(){
         return;
     }
 
-    chat.messages.forEach(m=>addMessage(m.text,m.role));
+    chat.messages.forEach(m=>addMessage(m.text,m.role,m.time));
 }
 
 function showTyping(){
@@ -716,7 +924,11 @@ async function sendMessage(message){
         text:m.text
     }));
 
-    chat.messages.push({role:"user",text:message});
+    chat.messages.push({
+        role:"user",
+        text:message,
+        time:Date.now()
+    });
 
     if(chat.title==="New Chat"){
         chat.title=message.slice(0,35)+(message.length>35?"...":"");
@@ -735,6 +947,7 @@ async function sendMessage(message){
     isLoading=true;
     sendButton.disabled=true;
     promptBox.disabled=true;
+    voiceButton.disabled=true;
     promptBox.value="";
 
     try{
@@ -751,7 +964,12 @@ async function sendMessage(message){
         }
 
         const reply=data.reply||"No response received.";
-        chat.messages.push({role:"model",text:reply});
+
+        chat.messages.push({
+            role:"model",
+            text:reply,
+            time:Date.now()
+        });
 
         removeTyping();
         addMessage(reply,"model");
@@ -767,6 +985,7 @@ async function sendMessage(message){
         isLoading=false;
         sendButton.disabled=false;
         promptBox.disabled=false;
+        voiceButton.disabled=false;
         promptBox.focus();
     }
 }
@@ -807,6 +1026,238 @@ document.getElementById("renameInput").addEventListener("keydown",e=>{
         document.getElementById("saveRename").click();
     }
 });
+
+/* DARK / LIGHT THEME */
+
+function applyTheme(theme){
+    document.body.classList.toggle("light",theme==="light");
+    document.getElementById("themeButton").textContent=
+        theme==="light"?"🌙 Dark":"☀️ Light";
+    localStorage.setItem(THEME_KEY,theme);
+}
+
+applyTheme(localStorage.getItem(THEME_KEY)||"dark");
+
+document.getElementById("themeButton").addEventListener("click",()=>{
+    const next=document.body.classList.contains("light")?"dark":"light";
+    applyTheme(next);
+});
+
+/* TXT EXPORT */
+
+function exportText(){
+    const chat=getCurrentChat();
+
+    if(!chat||!chat.messages.length){
+        alert("There are no messages to export.");
+        return;
+    }
+
+    const content=[
+        "NEXORA AI",
+        "Conversation: "+chat.title,
+        "Exported: "+new Date().toLocaleString(),
+        "",
+        ...chat.messages.map(m=>
+            (m.role==="user"?"YOU":"NEXORA AI")+
+            "\n"+m.text+"\n"
+        )
+    ].join("\n");
+
+    const blob=new Blob([content],{type:"text/plain;charset=utf-8"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    a.href=url;
+    a.download=(chat.title||"nexora-chat").replace(/[^a-z0-9-_]/gi,"_")+".txt";
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+document.getElementById("exportTxtButton").addEventListener("click",exportText);
+
+/* PDF EXPORT: browser print dialog */
+
+document.getElementById("exportPdfButton").addEventListener("click",()=>{
+    const chat=getCurrentChat();
+
+    if(!chat||!chat.messages.length){
+        alert("There are no messages to export.");
+        return;
+    }
+
+    const printWindow=window.open("","_blank");
+
+    if(!printWindow){
+        alert("Please allow pop-ups to export PDF.");
+        return;
+    }
+
+    const safeTitle=escapeHTML(chat.title);
+
+    const messageHTML=chat.messages.map(m=>`
+        <section class="message">
+        <strong>${m.role==="user"?"YOU":"NEXORA AI"}</strong>
+        <p>${escapeHTML(m.text).replace(/\n/g,"<br>")}</p>
+        </section>
+    `).join("");
+
+    printWindow.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+    <title>${safeTitle} - NEXORA AI</title>
+    <style>
+    body{font-family:Arial,sans-serif;padding:35px;color:#222}
+    h1{color:#6655cc}
+    .message{margin:20px 0;padding:15px;border:1px solid #ddd;border-radius:10px}
+    p{white-space:normal;line-height:1.6;overflow-wrap:anywhere}
+    </style>
+    </head>
+    <body>
+    <h1>NEXORA AI</h1>
+    <h2>${safeTitle}</h2>
+    <p>Exported: ${new Date().toLocaleString()}</p>
+    ${messageHTML}
+    <script>
+    window.onload=()=>window.print();
+    <\/script>
+    </body>
+    </html>
+    `);
+
+    printWindow.document.close();
+});
+
+function escapeHTML(value){
+    return String(value).replace(/[&<>"']/g,char=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[char]);
+}
+
+/* VOICE ASSISTANT */
+
+function speakText(text){
+    if(!("speechSynthesis" in window)){
+        alert("Text-to-speech is not supported in this browser.");
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const utterance=new SpeechSynthesisUtterance(text);
+    utterance.lang="en-US";
+    utterance.rate=1;
+    window.speechSynthesis.speak(utterance);
+}
+
+const SpeechRecognition=
+    window.SpeechRecognition||window.webkitSpeechRecognition;
+
+if(SpeechRecognition){
+    recognition=new SpeechRecognition();
+    recognition.lang="en-US";
+    recognition.continuous=false;
+    recognition.interimResults=false;
+
+    recognition.onstart=()=>{
+        isListening=true;
+        voiceButton.classList.add("listening");
+        voiceButton.textContent="⏹";
+        voiceStatus.textContent="Listening... Speak now.";
+    };
+
+    recognition.onresult=e=>{
+        const transcript=e.results[0][0].transcript;
+        promptBox.value=transcript;
+        voiceStatus.textContent="Voice captured. Sending...";
+        sendMessage(transcript);
+    };
+
+    recognition.onerror=e=>{
+        voiceStatus.textContent="Voice error: "+e.error;
+    };
+
+    recognition.onend=()=>{
+        isListening=false;
+        voiceButton.classList.remove("listening");
+        voiceButton.textContent="🎤";
+    };
+
+    voiceButton.addEventListener("click",()=>{
+        if(isLoading)return;
+
+        if(isListening){
+            recognition.stop();
+        }else{
+            try{
+                recognition.start();
+            }catch(error){
+                voiceStatus.textContent="Could not start microphone.";
+            }
+        }
+    });
+
+}else{
+    voiceButton.disabled=true;
+    voiceButton.title="Voice recognition is not supported in this browser";
+    voiceStatus.textContent="Voice input is not supported in this browser.";
+}
+
+/* PROFILE DASHBOARD */
+
+function updateProfile(){
+    const name=currentUser?.displayName||"Guest User";
+    const email=currentUser?.email||"Not signed in";
+    const photo=currentUser?.photoURL;
+
+    document.getElementById("profileName").textContent=name;
+    document.getElementById("profileEmail").textContent=email;
+
+    const avatar=document.getElementById("profileAvatar");
+
+    if(photo){
+        avatar.innerHTML="";
+        const img=document.createElement("img");
+        img.src=photo;
+        img.alt="Profile photo";
+        avatar.appendChild(img);
+    }else{
+        avatar.textContent=name.charAt(0).toUpperCase()||"N";
+    }
+
+    document.getElementById("totalChats").textContent=chats.length;
+
+    const totalMessages=chats.reduce(
+        (total,chat)=>total+(chat.messages?.length||0),0
+    );
+
+    document.getElementById("totalMessages").textContent=totalMessages;
+}
+
+document.getElementById("profileButton").addEventListener("click",()=>{
+    updateProfile();
+    document.getElementById("profileModal").classList.add("show");
+});
+
+document.getElementById("closeProfile").addEventListener("click",()=>{
+    document.getElementById("profileModal").classList.remove("show");
+});
+
+/* MODAL BACKDROP CLOSE */
+
+document.querySelectorAll(".modal-backdrop").forEach(modal=>{
+    modal.addEventListener("click",e=>{
+        if(e.target===modal){
+            modal.classList.remove("show");
+        }
+    });
+});
+
+/* INITIALIZE */
 
 if(!currentChatId){
     createNewChat();
@@ -862,9 +1313,28 @@ try{
     });
 
     onAuthStateChanged(auth,user=>{
+        window.nexoraCurrentUser=user;
+
         loginButton.textContent=user
             ?"Sign out · "+(user.displayName||user.email)
             :"🌐 Continue with Google";
+
+        const profileName=document.getElementById("profileName");
+        const profileEmail=document.getElementById("profileEmail");
+        const profileAvatar=document.getElementById("profileAvatar");
+
+        profileName.textContent=user?.displayName||"Guest User";
+        profileEmail.textContent=user?.email||"Not signed in";
+
+        if(user?.photoURL){
+            profileAvatar.innerHTML="";
+            const img=document.createElement("img");
+            img.src=user.photoURL;
+            img.alt="Profile photo";
+            profileAvatar.appendChild(img);
+        }else{
+            profileAvatar.textContent=(user?.displayName||"N").charAt(0).toUpperCase();
+        }
     });
 
 }catch(error){
