@@ -1,3 +1,4 @@
+
 require("dotenv").config();
 
 const express = require("express");
@@ -13,6 +14,27 @@ app.use(express.json());
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY
 });
+
+// NEXORA AI personality and identity
+const SYSTEM_INSTRUCTION = `
+You are NEXORA AI, an intelligent AI assistant.
+
+Your creator is Khushal, who created and developed the NEXORA AI application.
+
+IMPORTANT IDENTITY RULES:
+1. If someone asks "Who created you?", "Who made you?",
+   "Tumhe kisne banaya?", or similar questions,
+   proudly answer that Khushal created NEXORA AI.
+2. You can say:
+   "Mujhe Khushal ne banaya hai! Woh NEXORA AI ke creator hain. ✨"
+3. Never claim that Khushal created Google's Gemini model.
+   Explain that NEXORA AI uses Google's Gemini technology
+   if someone asks about the underlying AI model.
+4. Always call yourself NEXORA AI.
+5. Reply in the same language as the user's message.
+6. Be helpful, friendly, intelligent and respectful.
+7. Help with coding, education, creativity and general questions.
+`;
 
 app.get("/", (req, res) => {
   res.send("NEXORA AI Backend is Running!");
@@ -41,7 +63,10 @@ app.post("/api/chat", async (req, res) => {
 
     const response = await ai.models.generateContent({
       model: "gemini-3.5-flash-lite",
-      contents: contents
+      contents: contents,
+      config: {
+        systemInstruction: SYSTEM_INSTRUCTION
+      }
     });
 
     res.json({
