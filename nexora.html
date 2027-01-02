@@ -15,8 +15,8 @@
 <link rel="icon" type="image/png" href="nexora-logo.png">
 <title>NEXORA AI — Your Intelligent Assistant</title>
 
-<!-- Markdown and safe HTML rendering -->
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<!-- Markdown libraries -->
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/lib/marked.umd.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 
 <style>
@@ -333,15 +333,10 @@ border:1px solid var(--border);
 border-bottom-left-radius:5px
 }
 
-/* Markdown text formatting */
+/* Markdown formatting */
 
-.message-content p{
-margin:0 0 12px
-}
-
-.message-content p:last-child{
-margin-bottom:0
-}
+.message-content p{margin:0 0 12px}
+.message-content p:last-child{margin-bottom:0}
 
 .message-content h1,
 .message-content h2,
@@ -362,6 +357,8 @@ margin:9px 0 12px
 }
 
 .message-content li{margin:5px 0}
+.message-content strong{font-weight:800}
+.message-content em{font-style:italic}
 
 .message-content blockquote{
 border-left:3px solid var(--accent);
@@ -375,9 +372,6 @@ color:#9c91ff;
 text-decoration:underline
 }
 
-.message-content strong{font-weight:800}
-.message-content em{font-style:italic}
-
 .message-content code{
 background:rgba(130,130,150,.18);
 padding:3px 6px;
@@ -386,7 +380,7 @@ font-family:Consolas,monospace;
 font-size:.92em
 }
 
-/* Code block */
+/* Code blocks */
 
 .code-block{
 margin:13px 0;
@@ -395,7 +389,8 @@ border-radius:12px;
 overflow:hidden;
 background:#11131d;
 color:#f4f4ff;
-max-width:100%
+max-width:100%;
+width:100%
 }
 
 .code-header{
@@ -668,7 +663,6 @@ max-height:none
 }
 
 .history-row{min-width:150px}
-
 .sidebar-footer{display:none}
 
 .main{
@@ -678,7 +672,6 @@ border-radius:17px
 
 .topbar{padding:12px}
 .topbar h2{font-size:14px}
-
 .top-actions{gap:5px}
 
 .top-btn{
@@ -688,9 +681,7 @@ font-size:10px
 
 .chat-messages{padding:15px 11px}
 .input-area{padding:11px}
-
 .message{max-width:96%}
-
 .send-button{padding:0 12px}
 .welcome h1{font-size:28px}
 }
@@ -698,7 +689,6 @@ font-size:10px
 </head>
 
 <body>
-
 <div class="app">
 
 <aside class="sidebar">
@@ -715,7 +705,6 @@ NEXORA <span>AI</span>
 </button>
 
 <div class="section-title">CHAT HISTORY</div>
-
 <div class="history-list" id="historyList"></div>
 
 <div class="sidebar-footer">
@@ -728,11 +717,9 @@ Conversations are saved in this browser.
 <main class="main">
 
 <header class="topbar">
-
 <h2>NEXORA AI</h2>
 
 <div class="top-actions">
-
 <div class="status">
 <span class="status-dot"></span>
 AI Online
@@ -741,43 +728,27 @@ AI Online
 <button class="top-btn" id="themeButton" type="button">☀️ Light</button>
 <button class="top-btn" id="exportButton" type="button">⇩ Export</button>
 <button class="top-btn" id="profileButton" type="button">👤 Profile</button>
-
 </div>
 </header>
 
 <div class="chat-messages" id="chatMessages">
-
 <div class="welcome">
-
 <div class="welcome-icon">✦</div>
-
 <h1>Welcome to <span>NEXORA AI</span></h1>
-
 <p>
 Your intelligent AI assistant. Ask questions, explore ideas,
 learn coding, and create something amazing.
 </p>
 
 <div class="suggestions">
-
-<button class="suggestion" data-prompt="Explain artificial intelligence simply">
-✧ Explain AI
-</button>
-
-<button class="suggestion" data-prompt="Write a Python program for beginners">
-⌘ Write Python
-</button>
-
-<button class="suggestion" data-prompt="Give me creative website ideas">
-✦ Website Ideas
-</button>
-
+<button class="suggestion" data-prompt="Explain artificial intelligence simply">✧ Explain AI</button>
+<button class="suggestion" data-prompt="Write a Python program for beginners">⌘ Write Python</button>
+<button class="suggestion" data-prompt="Give me creative website ideas">✦ Website Ideas</button>
 </div>
 </div>
 </div>
 
 <div class="input-area">
-
 <form class="chat-form" id="chatForm">
 
 <input
@@ -788,61 +759,45 @@ autocomplete="off"
 required
 >
 
-<button class="voice-button" id="voiceButton" type="button" title="Hindi voice input">
-🎙️
-</button>
-
-<button class="send-button" id="sendButton" type="submit">
-Send ➤
-</button>
+<button class="voice-button" id="voiceButton" type="button" title="Hindi voice input">🎙️</button>
+<button class="send-button" id="sendButton" type="submit">Send ➤</button>
 
 </form>
 
 <div class="input-note">
 NEXORA AI can make mistakes. Check important information.
 </div>
-
 </div>
+
 </main>
 </div>
 
 <!-- Rename modal -->
-
 <div class="modal-backdrop" id="renameModal">
-
 <div class="modal">
-
 <h3>Rename conversation</h3>
-
 <input id="renameInput" maxlength="60" placeholder="Enter chat name">
 
 <div class="modal-actions">
 <button id="cancelRename">Cancel</button>
 <button class="primary" id="saveRename">Save</button>
 </div>
-
 </div>
 </div>
 
 <!-- Profile modal -->
-
 <div class="modal-backdrop" id="profileModal">
-
 <div class="modal">
-
 <h3>Your Profile</h3>
 
 <div class="profile-line">
-
 <div class="profile-avatar" id="profileAvatar">👤</div>
 
 <div>
 <strong id="profileName">Guest User</strong>
-
 <div id="profileEmail" style="font-size:12px;color:#aaa;margin-top:4px">
 Not signed in
 </div>
-
 </div>
 </div>
 
@@ -851,21 +806,17 @@ Not signed in
 <div class="modal-actions">
 <button class="primary" id="closeProfile">Close</button>
 </div>
-
 </div>
 </div>
 
 <script>
-
 const API_URL="https://nexora-ai-backend-q9di.onrender.com/api/chat";
-
 const STORAGE_KEY="nexora_private_chats_v1";
 
 let chats=loadSavedChats();
 let currentChatId=chats[0]?.id||null;
 let isLoading=false;
 let renameChatId=null;
-
 let recognition=null;
 let isListening=false;
 let signedInUser=null;
@@ -901,7 +852,6 @@ return chats.find(c=>c.id===currentChatId);
 }
 
 function createNewChat(){
-
 const c={
 id:crypto.randomUUID(),
 title:"New Chat",
@@ -911,28 +861,21 @@ createdAt:Date.now()
 
 chats.unshift(c);
 currentChatId=c.id;
-
 saveChats();
 renderHistory();
 showWelcome();
 promptBox.focus();
-
 }
 
 function renderHistory(){
-
 historyList.innerHTML="";
 
 chats.forEach(chat=>{
-
 const row=document.createElement("div");
 row.className="history-row";
 
 const open=document.createElement("button");
-
-open.className="history-item"+
-(chat.id===currentChatId?" active":"");
-
+open.className="history-item"+(chat.id===currentChatId?" active":"");
 open.textContent=chat.title;
 open.title=chat.title;
 
@@ -943,7 +886,6 @@ renderConversation();
 };
 
 const rename=document.createElement("button");
-
 rename.className="small-action";
 rename.textContent="✎";
 rename.title="Rename";
@@ -956,13 +898,11 @@ $("renameInput").focus();
 };
 
 const del=document.createElement("button");
-
 del.className="small-action";
 del.textContent="×";
 del.title="Delete";
 
 del.onclick=()=>{
-
 if(!confirm("Delete this conversation?"))return;
 
 chats=chats.filter(c=>c.id!==chat.id);
@@ -979,18 +919,14 @@ return;
 saveChats();
 renderHistory();
 renderConversation();
-
 };
 
 row.append(open,rename,del);
 historyList.appendChild(row);
-
 });
-
 }
 
 function showWelcome(){
-
 chatMessages.innerHTML=`
 <div class="welcome">
 <div class="welcome-icon">✦</div>
@@ -1001,63 +937,40 @@ chatMessages.innerHTML=`
 <button class="suggestion" data-prompt="Write a Python program for beginners">⌘ Write Python</button>
 <button class="suggestion" data-prompt="Give me creative website ideas">✦ Website Ideas</button>
 </div>
-</div>
-`;
-
+</div>`;
 }
 
 function timeLabel(t){
-
 return new Date(t||Date.now()).toLocaleString([],{
 hour:"2-digit",
 minute:"2-digit",
 day:"2-digit",
 month:"short"
 });
-
 }
 
-/* Safe Markdown message renderer */
+/* Markdown renderer */
+function renderMarkdown(content,text){
 
-function addMessage(text,role,createdAt){
+content.innerHTML="";
 
-const wrap=document.createElement("div");
-
-wrap.className="message "+
-(role==="user"?"user":"ai");
-
-const head=document.createElement("div");
-head.className="message-head";
-
-const who=document.createElement("span");
-who.textContent=role==="user"?"YOU":"NEXORA AI";
-
-const time=document.createElement("span");
-time.textContent=timeLabel(createdAt);
-
-head.append(who,time);
-
-const content=document.createElement("div");
-content.className="message-content";
-
-if(role==="user"){
-
+if(
+typeof marked==="undefined"||
+typeof DOMPurify==="undefined"||
+typeof marked.parse!=="function"
+){
 content.textContent=text;
+console.error("Markdown libraries did not load.");
+return;
+}
 
-}else{
-
-if(typeof marked==="undefined"||typeof DOMPurify==="undefined"){
-
-content.textContent=text;
-
-}else{
-
-const markdownHTML=marked.parse(text,{
+try{
+const rawHTML=marked.parse(text,{
 breaks:true,
 gfm:true
 });
 
-content.innerHTML=DOMPurify.sanitize(markdownHTML);
+content.innerHTML=DOMPurify.sanitize(rawHTML);
 
 content.querySelectorAll("a").forEach(link=>{
 link.target="_blank";
@@ -1065,9 +978,7 @@ link.rel="noopener noreferrer";
 });
 
 content.querySelectorAll("pre").forEach(pre=>{
-
 const code=pre.querySelector("code");
-
 if(!code)return;
 
 const languageClass=[...code.classList].find(c=>
@@ -1088,97 +999,94 @@ const label=document.createElement("span");
 label.textContent=language;
 
 const copyCode=document.createElement("button");
-
 copyCode.className="code-copy";
+copyCode.type="button";
 copyCode.textContent="⧉ Copy";
 
 copyCode.onclick=async()=>{
-
 try{
-
 await navigator.clipboard.writeText(code.textContent);
-
 copyCode.textContent="✓ Copied";
-
 setTimeout(()=>{
 copyCode.textContent="⧉ Copy";
 },1500);
-
 }catch{
-
-alert("Code copy nahi ho paya.");
-
+alert("Code copy nahi ho paya. HTTPS par website kholkar try karo.");
 }
-
 };
 
 header.append(label,copyCode);
-
 pre.replaceWith(block);
-
 block.append(header,pre);
-
 });
 
+}catch(error){
+console.error("Markdown rendering error:",error);
+content.textContent=text;
+}
 }
 
+function addMessage(text,role,createdAt){
+const wrap=document.createElement("div");
+wrap.className="message "+(role==="user"?"user":"ai");
+
+const head=document.createElement("div");
+head.className="message-head";
+
+const who=document.createElement("span");
+who.textContent=role==="user"?"YOU":"NEXORA AI";
+
+const time=document.createElement("span");
+time.textContent=timeLabel(createdAt);
+
+head.append(who,time);
+
+const content=document.createElement("div");
+content.className="message-content";
+
+if(role==="user"){
+content.textContent=text;
+}else{
+renderMarkdown(content,text);
 }
 
 wrap.append(head,content);
 
 if(role!=="user"){
-
 const tools=document.createElement("div");
 tools.className="message-tools";
 
 const copy=document.createElement("button");
-
 copy.className="message-tool";
 copy.textContent="⧉ Copy";
 
 copy.onclick=async()=>{
-
 try{
-
 await navigator.clipboard.writeText(text);
-
 copy.textContent="✓ Copied";
-
 setTimeout(()=>{
 copy.textContent="⧉ Copy";
 },1400);
-
 }catch{
-
 alert("Copy is not available.");
-
 }
-
 };
 
 const listen=document.createElement("button");
-
 listen.className="message-tool";
 listen.textContent="🔊 Listen";
-
 listen.onclick=()=>speakText(text);
 
 tools.append(copy,listen);
-
 wrap.appendChild(tools);
-
 }
 
 chatMessages.appendChild(wrap);
-
 chatMessages.scrollTop=chatMessages.scrollHeight;
-
 }
 
 function renderConversation(){
-
 chatMessages.innerHTML="";
-
 const c=currentChat();
 
 if(!c||!c.messages.length){
@@ -1189,20 +1097,15 @@ return;
 c.messages.forEach(m=>
 addMessage(m.text,m.role,m.createdAt)
 );
-
 }
 
 function showTyping(){
-
 const e=document.createElement("div");
-
 e.className="typing";
 e.id="typingIndicator";
 e.textContent="NEXORA AI is thinking...";
-
 chatMessages.appendChild(e);
 chatMessages.scrollTop=chatMessages.scrollHeight;
-
 }
 
 function removeTyping(){
@@ -1210,13 +1113,11 @@ $("typingIndicator")?.remove();
 }
 
 async function sendMessage(message){
-
 if(isLoading||!message.trim())return;
 
 if(!currentChatId)createNewChat();
 
 const chat=currentChat();
-
 if(!chat)return;
 
 const history=chat.messages.map(m=>({
@@ -1233,10 +1134,7 @@ createdAt:stamp
 });
 
 if(chat.title==="New Chat"){
-
-chat.title=message.slice(0,35)+
-(message.length>35?"...":"");
-
+chat.title=message.slice(0,35)+(message.length>35?"...":"");
 }
 
 saveChats();
@@ -1247,28 +1145,19 @@ chatMessages.innerHTML="";
 }
 
 addMessage(message,"user",stamp);
-
 showTyping();
 
 isLoading=true;
-
 sendButton.disabled=true;
 promptBox.disabled=true;
 voiceButton.disabled=true;
-
 promptBox.value="";
 
 try{
-
 const response=await fetch(API_URL,{
 method:"POST",
-headers:{
-"Content-Type":"application/json"
-},
-body:JSON.stringify({
-message,
-history
-})
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({message,history})
 });
 
 let data;
@@ -1292,14 +1181,12 @@ createdAt:Date.now()
 });
 
 removeTyping();
-
 addMessage(reply,"model",Date.now());
 
 saveChats();
 renderHistory();
 
 }catch(error){
-
 removeTyping();
 
 addMessage(
@@ -1312,137 +1199,98 @@ Date.now()
 console.error(error);
 
 }finally{
-
 isLoading=false;
-
 sendButton.disabled=false;
 promptBox.disabled=false;
 voiceButton.disabled=false;
-
 promptBox.focus();
-
 }
-
 }
 
 chatForm.addEventListener("submit",e=>{
-
 e.preventDefault();
-
 sendMessage(promptBox.value.trim());
-
 });
 
 $("newChatButton").addEventListener("click",createNewChat);
 
 document.addEventListener("click",e=>{
-
 const s=e.target.closest("[data-prompt]");
-
 if(s&&!isLoading){
 sendMessage(s.dataset.prompt);
 }
-
 });
 
 /* Rename conversation */
-
 $("cancelRename").onclick=()=>{
 $("renameModal").classList.remove("show");
 };
 
 $("saveRename").onclick=()=>{
-
 const c=chats.find(x=>x.id===renameChatId);
 const name=$("renameInput").value.trim();
 
 if(c&&name){
-
 c.title=name;
 saveChats();
 renderHistory();
-
 }
 
 $("renameModal").classList.remove("show");
-
 };
 
 $("renameInput").addEventListener("keydown",e=>{
-
 if(e.key==="Enter"){
 $("saveRename").click();
 }
-
 });
 
 /* Voice input */
-
 function setupVoice(){
-
-const SR=window.SpeechRecognition||
-window.webkitSpeechRecognition;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 
 if(!SR){
-
 voiceButton.title="Voice recognition unsupported";
-
 voiceButton.onclick=()=>alert(
 "Voice input is not supported in this browser. Try updated Google Chrome or Microsoft Edge."
 );
-
 return;
-
 }
 
 recognition=new SR();
-
 recognition.lang="hi-IN";
 recognition.continuous=false;
 recognition.interimResults=true;
 
 recognition.onstart=()=>{
-
 isListening=true;
-
 voiceButton.classList.add("listening");
 voiceButton.textContent="⏹️";
 voiceButton.title="Stop listening";
-
 };
 
 recognition.onresult=e=>{
-
 let finalText="";
 let interim="";
 
 for(let i=e.resultIndex;i<e.results.length;i++){
-
 if(e.results[i].isFinal){
 finalText+=e.results[i][0].transcript;
 }else{
 interim+=e.results[i][0].transcript;
 }
-
 }
 
 if(finalText){
-
-promptBox.value=(promptBox.value?
-promptBox.value+" ":"")+finalText;
-
+promptBox.value=(promptBox.value?promptBox.value+" ":"")+finalText;
 }else if(interim){
-
 promptBox.placeholder=interim;
-
 }
 
 promptBox.focus();
-
 };
 
 recognition.onerror=e=>{
-
 console.warn("Microphone error:",e.error);
 
 const messages={
@@ -1456,28 +1304,20 @@ const messages={
 if(e.error!=="aborted"){
 alert(messages[e.error]||"Voice input error: "+e.error);
 }
-
 };
 
 recognition.onend=()=>{
-
 isListening=false;
-
 voiceButton.classList.remove("listening");
 voiceButton.textContent="🎙️";
 voiceButton.title="Hindi voice input";
-
 promptBox.placeholder="Ask NEXORA anything...";
-
 };
 
 voiceButton.onclick=()=>{
-
 if(isListening){
-
 recognition.stop();
 return;
-
 }
 
 try{
@@ -1485,72 +1325,47 @@ recognition.start();
 }catch(err){
 console.warn(err);
 }
-
 };
-
 }
 
 function speakText(text){
-
 if(!("speechSynthesis"in window)){
-
 alert("Text-to-speech is not supported in this browser.");
 return;
-
 }
 
 speechSynthesis.cancel();
 
 const u=new SpeechSynthesisUtterance(text);
-
-u.lang=/[\u0900-\u097F]/.test(text)?
-"hi-IN":"en-IN";
-
+u.lang=/[\u0900-\u097F]/.test(text)?"hi-IN":"en-IN";
 u.rate=1;
-
 speechSynthesis.speak(u);
-
 }
 
 setupVoice();
 
 /* Theme */
-
 $("themeButton").onclick=()=>{
-
 document.body.classList.toggle("light");
 
 const light=document.body.classList.contains("light");
 
-localStorage.setItem(
-"nexora_theme",
-light?"light":"dark"
-);
-
-$("themeButton").textContent=
-light?"🌙 Dark":"☀️ Light";
-
+localStorage.setItem("nexora_theme",light?"light":"dark");
+$("themeButton").textContent=light?"🌙 Dark":"☀️ Light";
 };
 
 if(localStorage.getItem("nexora_theme")==="light"){
-
 document.body.classList.add("light");
-
 $("themeButton").textContent="🌙 Dark";
-
 }
 
 /* Export chat */
-
 $("exportButton").onclick=()=>{
-
 const c=currentChat();
 
 if(!c||!c.messages.length){
-
 alert("There is no chat to export yet.");
 return;
-
 }
 
 const lines=[
@@ -1568,104 +1383,69 @@ const blob=new Blob(
 );
 
 const url=URL.createObjectURL(blob);
-
 const a=document.createElement("a");
 
 a.href=url;
-
-a.download=(c.title.replace(/[^\w\- ]/g,"").trim()||
-"nexora-chat")+".txt";
+a.download=(c.title.replace(/[^\w\- ]/g,"").trim()||"nexora-chat")+".txt";
 
 document.body.appendChild(a);
-
 a.click();
 a.remove();
 
 URL.revokeObjectURL(url);
-
 };
 
 /* Profile */
-
 function updateProfile(){
-
-$("profileName").textContent=
-signedInUser?.displayName||"Guest User";
-
-$("profileEmail").textContent=
-signedInUser?.email||"Not signed in";
+$("profileName").textContent=signedInUser?.displayName||"Guest User";
+$("profileEmail").textContent=signedInUser?.email||"Not signed in";
 
 const avatar=$("profileAvatar");
 
 if(signedInUser?.photoURL){
-
 avatar.className="";
 avatar.innerHTML="";
 
 const img=document.createElement("img");
-
 img.src=signedInUser.photoURL;
 img.alt="Profile photo";
-
-img.style.cssText=
-"width:48px;height:48px;border-radius:50%;object-fit:cover";
+img.style.cssText="width:48px;height:48px;border-radius:50%;object-fit:cover";
 
 avatar.appendChild(img);
-
 }else{
-
 avatar.className="profile-avatar";
 avatar.textContent="👤";
-
 }
 
-const count=chats.reduce(
-(n,c)=>n+c.messages.length,0
-);
+const count=chats.reduce((n,c)=>n+c.messages.length,0);
 
 $("profileStats").innerHTML=
 `Chats: ${chats.length}<br>
 Messages: ${count}<br>
 <small>Chat counts are stored in this browser.</small>`;
-
 }
 
 $("profileButton").onclick=()=>{
-
 updateProfile();
-
 $("profileModal").classList.add("show");
-
 };
 
 $("closeProfile").onclick=()=>{
-
 $("profileModal").classList.remove("show");
-
 };
 
 /* Initial loading */
-
 if(!currentChatId){
-
 createNewChat();
-
 }else{
-
 renderHistory();
 renderConversation();
-
 }
-
 </script>
 
 <!-- Firebase Google Authentication -->
-
 <script type="module">
-
-import {
-initializeApp
-} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 
 import {
 getAuth,
@@ -1676,7 +1456,6 @@ onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
 const firebaseConfig={
-
 apiKey:"AIzaSyAE3eeA51ySkHN7IOu2lNKfWAYj4pdJ6HQ",
 authDomain:"nexora-ai-9aa44.firebaseapp.com",
 projectId:"nexora-ai-9aa44",
@@ -1684,51 +1463,33 @@ storageBucket:"nexora-ai-9aa44.firebasestorage.app",
 messagingSenderId:"206880281582",
 appId:"1:206880281582:web:f15a6f1724d2c3b25d34ff",
 measurementId:"G-J7N84Y56HT"
-
 };
 
 try{
-
 const app=initializeApp(firebaseConfig);
-
 const auth=getAuth(app);
-
 const provider=new GoogleAuthProvider();
 
 const button=document.getElementById("googleLoginButton");
 
 button.addEventListener("click",async()=>{
-
 button.disabled=true;
 
 try{
-
 if(auth.currentUser){
-
 await signOut(auth);
-
 }else{
-
 await signInWithPopup(auth,provider);
-
 }
-
 }catch(e){
-
 alert("Google login failed: "+e.message);
-
 console.error(e);
-
 }finally{
-
 button.disabled=false;
-
 }
-
 });
 
 onAuthStateChanged(auth,user=>{
-
 signedInUser=user;
 
 button.textContent=user?
@@ -1736,18 +1497,14 @@ button.textContent=user?
 "🌐 Continue with Google";
 
 updateProfile();
-
 });
 
 }catch(e){
-
 console.error("Firebase initialization failed",e);
 
 document.getElementById("googleLoginButton").textContent=
 "Google Login unavailable";
-
 }
-
 </script>
 
 </body>
